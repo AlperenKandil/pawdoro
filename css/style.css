@@ -146,19 +146,19 @@ a:hover {
   text-decoration: none;
 }
 
-/* Logo: kuyruğunu sallayıp göz kırpan piksel kedi. img/logo-kedi.png yan yana 16 kare (her biri 32 px);
-   steps(16) her adımda bir kare kaydırır, böylece JS olmadan animasyon olur. */
+/* Logo: kuyruğunu sallayıp göz kırpan piksel kedi. img/logo-kedi.png yan yana 32 kare (her biri 35 px);
+   steps(32) her adımda bir kare kaydırır, böylece JS olmadan animasyon olur. */
 .logo__kedi {
   flex-shrink: 0;
-  width: 32px;
+  width: 35px;
   height: 32px;
-  background: url("../img/logo-kedi.png") 0 0 / 512px 32px no-repeat;
+  background: url("../img/logo-kedi.png?v=2") 0 0 / 1120px 32px no-repeat;
   image-rendering: pixelated;
-  animation: logo-kedi 2s steps(16) infinite;
+  animation: logo-kedi 3.2s steps(32) infinite;
 }
 
 @keyframes logo-kedi {
-  to { background-position: -512px 0; }
+  to { background-position: -1120px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
