@@ -1172,6 +1172,222 @@ body[data-mod="mola"] .ilerleme span {
   color: var(--soluk);
 }
 
+/* ---------- 6. Ses karıştırıcı ---------- */
+.sesler {
+  border-top: 1px solid var(--cizgi);
+  background: var(--oda-acik);
+}
+
+.sesler__ic {
+  max-width: var(--genislik);
+  margin: 0 auto;
+  padding: 2rem var(--bosluk) 2.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.sesler__ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sesler__metin {
+  color: var(--soluk);
+}
+
+.karistirici {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 2rem;
+}
+
+.kanal {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.kanal label {
+  font-weight: 700;
+}
+
+.kanal input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--lamba);
+  cursor: var(--imlec-el);
+}
+
+/* Lofi radyo: üst çubuktaki nota ikonu ve altında açılan panel */
+.radyo-ust {
+  position: relative;
+  margin-left: auto;
+}
+
+.radyo-ikon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+  color: var(--soluk);
+  cursor: var(--imlec-el);
+  transition: color var(--gecis), border-color var(--gecis), box-shadow var(--gecis);
+}
+
+.radyo-ikon:hover,
+.radyo-ikon[aria-expanded="true"] {
+  color: var(--metin);
+  border-color: var(--neon);
+}
+
+/* Çalarken nota amber yanar, sağ altta üç küçük çubuk oynar */
+.radyo-ikon.caliyor {
+  color: var(--neon);
+  border-color: var(--neon);
+  box-shadow: 0 0 14px rgba(242, 178, 122, 0.35);
+}
+
+.radyo-ikon__cubuklar {
+  position: absolute;
+  right: 5px;
+  bottom: 7px;
+  display: none;
+  align-items: flex-end;
+  gap: 1px;
+  height: 9px;
+}
+
+.radyo-ikon.caliyor .radyo-ikon__cubuklar {
+  display: flex;
+}
+
+.radyo-ikon__cubuklar span {
+  width: 2px;
+  height: 100%;
+  background: var(--neon);
+  transform-origin: bottom;
+  animation: radyo-cubuk 0.9s ease-in-out infinite;
+}
+
+.radyo-ikon__cubuklar span:nth-child(2) { animation-delay: -0.3s; }
+.radyo-ikon__cubuklar span:nth-child(3) { animation-delay: -0.6s; }
+
+@keyframes radyo-cubuk {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.radyo {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.radyo-panel {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  z-index: 20;
+  width: min(24rem, calc(100vw - 2 * var(--bosluk)));
+  padding: 1.1rem 1.2rem 1.2rem;
+  background: var(--panel);
+  border: 1px solid var(--cizgi);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+
+.radyo__ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.radyo__baslik {
+  font-size: 1.15rem;
+}
+
+.radyo__istasyon {
+  color: var(--soluk);
+  overflow-wrap: anywhere;
+}
+
+/* Çalarken istasyon adının önünde nefes alan neon bir nokta */
+.radyo.caliyor .radyo__istasyon {
+  color: var(--metin);
+}
+
+.radyo.caliyor .radyo__istasyon::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--neon-pembe);
+  box-shadow: 0 0 8px var(--neon-pembe);
+  animation: radyo-nabiz 1.6s ease-in-out infinite;
+}
+
+@keyframes radyo-nabiz {
+  50% { opacity: 0.35; }
+}
+
+.radyo__dugmeler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Bir turun üç adımı: her kart bir article, içinde sahnenin o anki resmi */
+.tur {
+  max-width: var(--genislik);
+  margin: 0 auto;
+  padding: 2.5rem var(--bosluk) 3.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.tur__liste {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 1.5rem;
+}
+
+.tur__kart {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.tur__kart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--cizgi);
+  border-radius: 8px;
+  image-rendering: pixelated;
+}
+
+.tur__kart h3,
+.tur__kart p {
+  margin: 0;
+}
+
+.tur__kart p {
+  color: var(--soluk);
+}
+
 /* ---------- 10. Medya sorguları ---------- */
 
 /* Tablet: 640px ve üstü */
