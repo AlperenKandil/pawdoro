@@ -1,16 +1,16 @@
 # Pawdoro
 
-Ders çalışan öğrenciler için atmosferik bir pomodoro sitesi. Ekranda piksel sanatla çizilmiş bir oda var: yağmurlu, neon ışıklı bir şehre bakan pencere, masada eski bir monitör, raf, yatak ve bir kedi. Sayaç başlamadan önce bir kız yatakta telefonuna bakıyor, kedi sandalyede uyuyor. Sayacı başlatınca kız kalkıp masaya oturuyor ve bilgisayarda çalışmaya başlıyor; kedi yatağa geçiyor. Mola gelince yağmur diniyor, pencereden şafak vuruyor, kız gerinip başını masaya koyuyor, kedi kıvrılıp uyuyor. Yağmur, rüzgâr ve şömine sesleri tarayıcıda üretiliyor. Görevlerini yazıyorsun, her biten pomodoro seçili göreve sayılıyor ve istatistik sayfasında grafiğe dönüşüyor.
-
-**Amacı:** öğrencinin odaklanarak, molalarını kaçırmadan ders çalışması ve ne kadar çalıştığını görmesi.
-
-CEN303 Web Mobil Programlama final projesi. Framework ve kütüphane yok; yalnızca HTML, CSS ve JavaScript.
-
 | | |
 |---|---|
 | Canlı site | `https://KULLANICI.github.io/pawdoro/` (yayınlanınca doldur) |
 | GitHub | `https://github.com/KULLANICI/pawdoro` (doldur) |
 | Öğrenci | Ad Soyad, Öğrenci No (doldur) |
+
+Ders çalışan öğrenciler için atmosferik bir pomodoro sitesi. Ekranda piksel sanatla çizilmiş bir oda var: yağmurlu, neon ışıklı bir şehre bakan pencere, masada eski bir monitör, raf, yatak ve bir kedi. Sayaç başlamadan önce bir kız yatakta telefonuna bakıyor, kedi sandalyede uyuyor. Sayacı başlatınca kız kalkıp masaya oturuyor ve bilgisayarda çalışmaya başlıyor; kedi yatağa geçiyor. Mola gelince yağmur diniyor, pencereden şafak vuruyor, kız gerinip başını masaya koyuyor, kedi kıvrılıp uyuyor. Yağmur, rüzgâr ve şömine sesleri tarayıcıda üretiliyor. Görevlerini yazıyorsun, her biten pomodoro seçili göreve sayılıyor ve istatistik sayfasında grafiğe dönüşüyor.
+
+**Amacı:** öğrencinin odaklanarak, molalarını kaçırmadan ders çalışması ve ne kadar çalıştığını görmesi.
+
+CEN303 Web Mobil Programlama final projesi. Framework ve kütüphane yok; yalnızca HTML, CSS ve JavaScript.
 
 ## Sayfalar
 
@@ -31,19 +31,19 @@ CEN303 Web Mobil Programlama final projesi. Framework ve kütüphane yok; yalnı
 | JS ile form doğrulama, preventDefault | kurallar `js/gorevler.js:34`, `preventDefault` `485`; `js/ayarlar.js:59` |
 | Hata mesajı alanın yanında, başarı mesajı | hata `js/gorevler.js:19`; başarı `gorevler.html:101` ve `ayarlar.html:93` |
 | Tek CSS dosyası, `:root` değişkenleri | `css/style.css:16` |
-| Grid | `css/style.css:1201` (`.karistirici`), `1361` (`.tur__liste`), `1722` (`.gorev`), `1924` (`.ozet__liste`) |
-| Flexbox | `css/style.css:182` (menü), `1189` (`.sesler__ust`), `931` (`.sayac-dugmeleri`) |
-| En az 2 kırılma noktası | `css/style.css:2354` (640px, tablet), `2381` (760px altı, hamburger menü), `2456` (960px, masaüstü: sahne tam ekran) |
-| Mobil menü | CSS `css/style.css:238`, `2381`; JS `js/ortak.js:447` |
-| Geçiş ve animasyon | logo animasyonu `css/style.css:160`, video geçişi `589`, bildirimin kayarak gelmesi `486` |
+| Grid | `css/style.css:1206` (`.karistirici`), `1367` (`.tur__liste`), `1728` (`.gorev`), `1930` (`.ozet__liste`) |
+| Flexbox | `css/style.css:182` (menü), `1194` (`.sesler__ust`), `936` (`.sayac-dugmeleri`) |
+| En az 2 kırılma noktası | `css/style.css:2360` (640px, tablet), `2387` (760px altı, hamburger menü), `2462` (960px, masaüstü: sahne tam ekran) |
+| Mobil menü | CSS `css/style.css:238`, `2387`; JS `js/ortak.js:447` |
+| Geçiş ve animasyon | logo animasyonu `css/style.css:160`, video geçişi `594`, bildirimin kayarak gelmesi `491` |
 | :hover ve :focus | `css/style.css:316` (`.dugme:hover`), `116` (`.atla:focus`), `384` (form alanları) |
-| addEventListener, 3+ olay türü | `submit` `js/gorevler.js:484`, `focusout` `522`, `change` `527`, `click` `531`, `input` `552`, `keydown` `js/oda.js:312` |
+| addEventListener, 3+ olay türü | `submit` `js/gorevler.js:484`, `focusout` `528`, `change` `533`, `click` `537`, `input` `558`, `keydown` `js/oda.js:312` |
 | JSON'dan ve diziden createElement | görev satırı `js/gorevler.js:130`, gruplar `242`; ders seçenekleri `data/oda.json`'dan `298`; ortak yardımcı `js/ortak.js:288` |
 | Arama ve filtre | `js/gorevler.js:121` (arama, ders, durum); arama kutusu `gorevler.html:109` |
 | classList | `js/ortak.js:453` (menü), `js/gorevler.js:134` (biten görev) |
 | fetch + async/await | `data/oda.json` `js/ortak.js:261`; dış API `js/radyo.js:31` (Radio Browser, anahtarsız) |
-| Yükleniyor ve hata durumu | `js/ortak.js:321`; kullanıldığı yer `js/gorevler.js:622`, `js/istatistik.js:279` |
-| localStorage | okuma `js/ortak.js:67`, yazma `77`: ayarlar, görevler, çalışma geçmişi, sayaç durumu, ses seviyeleri, eklenen dersler, çalışırken alınan notlar, bildirim tercihi (`js/ortak.js:280`), radyo istasyonu (`js/radyo.js:186`) |
+| Yükleniyor ve hata durumu | `js/ortak.js:321`; kullanıldığı yer `js/gorevler.js:628`, `js/istatistik.js:279` |
+| localStorage | okuma `js/ortak.js:67`, yazma `77`: ayarlar, görevler, çalışma geçmişi, sayaç durumu, ses seviyeleri, eklenen dersler, çalışırken alınan notlar, bildirim tercihi (`js/ayarlar.js:50`), radyo istasyonu (`js/radyo.js:186`) |
 | Güvenlik: textContent, innerHTML yok | Bütün metinler `textContent` ile yazılır; projede `innerHTML` kullanılmaz. Görev adına HTML kodu yazmak denendi, düz metin olarak göründü. Dış API'den gelen istasyon adları da `textContent` ile yazılır (`js/radyo.js:74`). |
 
 ## Nasıl çalışıyor (kısa)
@@ -54,7 +54,7 @@ CEN303 Web Mobil Programlama final projesi. Framework ve kütüphane yok; yalnı
 - **Yedek yükleme** (`js/yedek.js:65`): Dosyaya güvenilmez. Yalnızca bilinen alanlar, beklenen tür ve uzunluktaysa alınır; bozuk kayıtlar atlanır ve sayısı kullanıcıya söylenir.
 - **Bozuk kayıt ve yavaş internet:** localStorage'daki veri okunurken türü ve aralığı denetlenir, bozuk kayıt sayfayı çökertmez (`js/ortak.js:89`). Google Fonts sayfayı bekletmez: `media="print"` ile yüklenir, `js/ortak.js:15` devreye alır.
 - **Dosyadan açma:** `index.html` çift tıklanarak açılırsa tarayıcı `fetch` ile yerel dosya okumaya izin vermez. Site bunu ekranda açıklar ve yine çalışır; Görevler'de "Diğer" dersi ve kullanıcının eklediği dersler kullanılabilir. Tam sürüm için VS Code Live Server gerekir.
-- **Piksel sahne** (`js/sahne.js`): Sahnenin her hâli ayrı bir resim (344 × 192): `img/oda-bekleme.png` (sayaç başlamadı: kız yatakta telefona bakıyor, kedi sandalyede uyuyor), `img/oda-gece-kiz.png` (kız çalışıyor, kedi yatakta), `img/oda-mola.png` (mola: şafak, kız başını masaya koymuş, kedi uyuyor; mola videosunun son karesinden küçültüldü). Canvas resimlerle aynı boyda; CSS onu `image-rendering: pixelated` ile büyütür (`css/style.css:577`). Dar ekranda sahne ekrana sığacak kadar büyür: genişliği görünür yüksekliğe göre hesaplanır (`css/style.css:569`). Geniş ekranda (960px ve üstü) sahne tam ekran olur: `object-fit: cover` ile görünür alanın tamamını kaplar, oran tutmazsa kenarlardan biraz kesilir; menü sahnenin üstünde yarı saydam durur (`css/style.css:2459`).
+- **Piksel sahne** (`js/sahne.js`): Sahnenin her hâli ayrı bir resim (344 × 192): `img/oda-bekleme.png` (sayaç başlamadı: kız yatakta telefona bakıyor, kedi sandalyede uyuyor), `img/oda-gece-kiz.png` (kız çalışıyor, kedi yatakta), `img/oda-mola.png` (mola: şafak, kız başını masaya koymuş, kedi uyuyor; mola videosunun son karesinden küçültüldü). Canvas resimlerle aynı boyda; CSS onu `image-rendering: pixelated` ile büyütür (`css/style.css:582`). Dar ekranda sahne ekrana sığacak kadar büyür: genişliği görünür yüksekliğe göre hesaplanır (`css/style.css:574`). Geniş ekranda (960px ve üstü) sahne tam ekran olur: `object-fit: cover` ile görünür alanın tamamını kaplar, oran tutmazsa kenarlardan biraz kesilir; menü sahnenin üstünde yarı saydam durur (`css/style.css:2465`).
   - Resimler bir Promise içinde yüklenir (`js/sahne.js:219`); biri yüklenemezse sahnenin açıklamasına hata yazılır.
   - `oda.js` sayaç değişince `sahneDurumu()` çağırır (`js/sahne.js:193`). Yeni resim eskisinin üstüne her karede biraz daha opak çizilir: oturmak 1,2 saniye, şafak 2,4 saniye sürer (`js/sahne.js:158`, `170`).
   - **Bekleme döngüsü:** Sayaç başlamadan önce resmin üstünde döngü hâlinde bir video oynar (`index.html:76`, `img/video/bekleme-dongu-1440.webm`, 2560 × 1440): kız yatakta telefona bakıyor, kedi sandalyede uyuyor. İki PixVerse videosu birleştirildi: oda, 4K'ya büyütülmüş bir videodan; kız, yüzü bozulmasın diye 720p videodan alınıp 2 kat büyütüldü ve keskinleştirildi (yüz ve saç bölgesi daha güçlü). İki video OpenCV ile hizalandı, kız bölgesi yumuşak kenarlı bir maskeyle odaya yerleştirildi. Filigran ve monitör kodla temizlendi, kadraj geçiş videosuna hizalandı.
@@ -65,19 +65,19 @@ CEN303 Web Mobil Programlama final projesi. Framework ve kütüphane yok; yalnı
   - **Video boyutu:** Beş video ffmpeg ile VP9 (crf 30) olarak yeniden sıkıştırıldı: toplam 142 MB'tan 17 MB'a indi, çözünürlük ve kare sayısı aynı kaldı. Telefon için 720p kopyaları PyAV ile üretildi: beşi toplam 6,6 MB.
   - Kız ve kedi bu proje için üretildi; bir oyunun ya da yayının karakteri değildir.
 - **Aklıma geldi** (`js/notlar.js`): Çalışırken akla gelen şey paneldeki tek satıra yazılır (`index.html:163`), molada "Çalışırken aklına gelenler" kartında çıkar (`js/notlar.js:31`). Boş not alanın altında hata verir. Tur biterken yarım kalan yazı da kaydedilir. Her not silinebilir ya da "Görev yap" ile Görevler formuna aktarılır (`js/gorevler.js:231`); görev eklenince not silinir. Notlar yedeğe girer.
-- **Kediyi sev** (`js/kedi.js:9`): Kediye tıklayınca piksel bir kalp çıkar ve kedi mırlar. Kedinin üstünde görünmez bir düğme durur (`index.html:84`), klavyeyle de çalışır. Yeri resmin yüzdesi olarak yazıldığı için her ekranda kediye denk gelir (`css/style.css:643`); geçiş videolarında kedi yürüdüğü için gizlenir. Mırlama da ses dosyası değildir, gürültüden üretilir (`js/ses.js:111`).
+- **Kediyi sev** (`js/kedi.js:9`): Kediye tıklayınca piksel bir kalp çıkar ve kedi mırlar. Kedinin üstünde görünmez bir düğme durur (`index.html:84`), klavyeyle de çalışır. Yeri resmin yüzdesi olarak yazıldığı için her ekranda kediye denk gelir (`css/style.css:648`); geçiş videolarında kedi yürüdüğü için gizlenir. Mırlama da ses dosyası değildir, gürültüden üretilir (`js/ses.js:111`).
 - **Sesler** (`js/ses.js:39`): ses dosyası yok. Rastgele sayılarla dolu bir arabellek beyaz gürültüdür; filtreden geçince yağmura, yavaşça açılıp kısılınca rüzgâra, kalın uğultu ve rastgele tıklamalarla şömineye benzer. Ses kapalıyken bir çubuk oynatılınca sesler kendiliğinden açılır. Zil iki sinüs tonudur (`js/ses.js:134`).
 - **Grafik** (`js/istatistik.js:38`): kütüphane yok; SVG çubukları `createElementNS` ile tek tek çizilir. Süre çubuğun üstünde yazar; bir güne dokununca o günün süresi altta görünür.
 - **Logo** (`img/logo-kedi.png`, `css/style.css` `.logo__kedi`): PixelLab ile üretilen 32×32 piksel kedi; 16 karelik animasyonda kuyruğunu sallar ve bir kez göz kırpar. Kareler tek bir yatay resimde yan yana durur; CSS `steps(16)` animasyonu arka planı kare kare kaydırır (JS yok). Hareket azaltma açıksa kedi durur. Sekme simgesi ilk karedir (`img/logo-ikon.png`).
 - **Kedi patisi imleç** (`css/style.css:46`, `268`): Fare imleci PixelLab ile üretilen 32×32 piksel bir kedi patisi (`img/pati.png`); CSS'e PNG olarak gömülü. Düğme ve linklerde patinin dış kenarı amber olur, basılı tutarken pati dikeyde sıkışır ve parmak uçlarından dört küçük tırnak çıkar (`css/style.css:284`). Bu iki hâl orijinal patiden Python ile üretildi. Tıklama noktası patinin üst ortası. Yazı alanlarında normal yazı imleci kalır; tarayıcı özel imleci desteklemezse normal imleç görünür.
-- **Lofi radyo** (`js/radyo.js`): Oda sayfasının üst çubuğundaki nota ikonuna basınca altında küçük bir panel açılır (`index.html:35`, `js/radyo.js:161`, `css/style.css:1226`); dışarı tıklayınca ya da Escape'e basınca kapanır, radyo çalmaya devam eder. Çalarken ikon amber yanar ve küçük çubuklar oynar. "Radyoyu aç"a ilk basışta Radio Browser API'sinden "lofi" etiketli istasyonlar istenir (`js/radyo.js:31`). Sunuculardan biri 10 saniyede yanıt vermezse sıradaki denenir. Yalnızca https yayınlar alınır, adında lofi, chill, study geçenler öne konur (`js/radyo.js:48`). Yayın bir `<audio>` ile çalınır; açılmazsa ya da 12 saniyede başlamazsa sıradaki istasyona geçilir (`js/radyo.js:96`). Yüklenirken "Lofi radyolar aranıyor…", hata olursa "Tekrar dene" düğmesi görünür.
+- **Lofi radyo** (`js/radyo.js`): Oda sayfasının üst çubuğundaki nota ikonuna basınca altında küçük bir panel açılır (`index.html:35`, `js/radyo.js:161`, `css/style.css:1231`); dışarı tıklayınca ya da Escape'e basınca kapanır, radyo çalmaya devam eder. Çalarken ikon amber yanar ve küçük çubuklar oynar. "Radyoyu aç"a ilk basışta Radio Browser API'sinden "lofi" etiketli istasyonlar istenir (`js/radyo.js:31`). Sunuculardan biri 10 saniyede yanıt vermezse sıradaki denenir. Yalnızca https yayınlar alınır, adında lofi, chill, study geçenler öne konur (`js/radyo.js:48`). Yayın bir `<audio>` ile çalınır; açılmazsa ya da 12 saniyede başlamazsa sıradaki istasyona geçilir (`js/radyo.js:96`). Yüklenirken "Lofi radyolar aranıyor…", hata olursa "Tekrar dene" düğmesi görünür.
 - **Küçük pencere** (`js/kucukpencere.js`): Panelin pencere simgeli düğmesi sayacı her şeyin üstünde duran küçük bir pencerede açar. Tarayıcının Document Picture-in-Picture API'si kullanılır (Chrome ve Edge); desteklemeyen tarayıcılarda düğme hiç görünmez. Küçük pencere kendisi saymaz: her 250 ms'de ana sayfadaki süreyi, türü ve düğme yazısını kopyalar (`js/kucukpencere.js:61`); düğmesine basınca ana sayfadaki Başlat/Duraklat düğmesine basılmış olur. Sitenin stil dosyaları yeni pencereye de bağlanır (`js/kucukpencere.js:23`).
 
 ### Oturum kurulumu
 
-Başlatmadan önce çalışma, kısa mola, uzun mola süresi ve uzun molanın kaç pomodoroda bir geleceği seçilir (`index.html:99`, `js/oda.js:169`, `199`). Elle yazılan süreler JavaScript ile, Ayarlar sayfasıyla aynı kurallara göre denetlenir (`js/ortak.js:53`); çalışma 10–90, kısa mola 1–15, uzun mola 5–45 dakika, tur sayısı 2–8 olmalı, hata alanın altında görünür. Çalışma bitince mola kendiliğinden başlar (`js/ortak.js:201`); istenirse mola bitince çalışma da kendiliğinden başlar. Yarıda duran bir tur varken süre değiştirilirse o tur bozulmaz, yeni süre sıradaki turda geçerli olur. Yarıda kalan tur sıfırlanırsa ya da tür değiştirilirse "Geri al" ile kaldığı yere dönülür. Üç saatten uzun aradan sonra turlar 1'den başlar. Sayaç çalışırken kurulum gizlenir. Sayaç çalışma ve molaları bu sırayla kendisi yürütür; panelde "Tur 2 / 4" gibi hangi turda olunduğu yazar. Tür, paneldeki Çalışma, Kısa mola ve Uzun mola düğmeleriyle elle de seçilebilir (`index.html:151`, `css/style.css:756`, `js/oda.js:44`, `344`). Molada "Sıfırla"nın yerine "Molayı atla" düğmesi çıkar (`js/oda.js:114`).
+Başlatmadan önce çalışma, kısa mola, uzun mola süresi ve uzun molanın kaç pomodoroda bir geleceği seçilir (`index.html:99`, `js/oda.js:169`, `199`). Elle yazılan süreler JavaScript ile, Ayarlar sayfasıyla aynı kurallara göre denetlenir (`js/ortak.js:53`); çalışma 10–90, kısa mola 1–15, uzun mola 5–45 dakika, tur sayısı 2–8 olmalı, hata alanın altında görünür. Çalışma bitince mola kendiliğinden başlar (`js/ortak.js:201`); istenirse mola bitince çalışma da kendiliğinden başlar. Yarıda duran bir tur varken süre değiştirilirse o tur bozulmaz, yeni süre sıradaki turda geçerli olur. Yarıda kalan tur sıfırlanırsa ya da tür değiştirilirse "Geri al" ile kaldığı yere dönülür. Üç saatten uzun aradan sonra turlar 1'den başlar. Sayaç çalışırken kurulum gizlenir. Sayaç çalışma ve molaları bu sırayla kendisi yürütür; panelde "Tur 2 / 4" gibi hangi turda olunduğu yazar. Tür, paneldeki Çalışma, Kısa mola ve Uzun mola düğmeleriyle elle de seçilebilir (`index.html:151`, `css/style.css:761`, `js/oda.js:44`, `344`). Molada "Sıfırla"nın yerine "Molayı atla" düğmesi çıkar (`js/oda.js:114`).
 
-**Kontrol paneli:** Sayaç, tür seçimi ve düğmeler küçük bir panelde (`index.html:145`, `css/style.css:696`). Geniş ekranda (960px ve üstü) panel resmin sağ alt köşesinde, yatağın altındaki zemine binen ince bir şerit olur; kız ve kedi açıkta kalır; daha dar ekranlarda resmin hemen altında durur. Hangi göreve çalışıldığı sayacın üstündeki satırda hep yazar, tıklayınca seçim açılır (`js/oda.js:255`). Süre ayarları, görev seçimi ve günlük sayı ayar simgeli düğmeyle açılan çekmecede (`index.html:98`, `css/style.css:1053`). Ekrana sığmazsa çekmecenin içi kayar. Düğme `aria-expanded` ile açık/kapalı durumunu bildirir; açılınca odak çekmeceye geçer, Esc çekmeceyi kapatır (`js/oda.js:296`, `307`).
+**Kontrol paneli:** Sayaç, tür seçimi ve düğmeler küçük bir panelde (`index.html:145`, `css/style.css:701`). Geniş ekranda (960px ve üstü) panel resmin sağ alt köşesinde, yatağın altındaki zemine binen ince bir şerit olur; kız ve kedi açıkta kalır; daha dar ekranlarda resmin hemen altında durur. Hangi göreve çalışıldığı sayacın üstündeki satırda hep yazar, tıklayınca seçim açılır (`js/oda.js:255`). Süre ayarları, görev seçimi ve günlük sayı ayar simgeli düğmeyle açılan çekmecede (`index.html:98`, `css/style.css:1058`). Ekrana sığmazsa çekmecenin içi kayar. Düğme `aria-expanded` ile açık/kapalı durumunu bildirir; açılınca odak çekmeceye geçer, Esc çekmeceyi kapatır (`js/oda.js:296`, `307`).
 
 **Paneli taşıma** (`js/tasima.js`): Geniş ekranda panelin sol kenarındaki noktalı tutamak (`index.html:146`) fareyle ya da parmakla sürüklenir; Pointer Events ile yazıldı, kütüphane yok. Tutamak bir düğme olduğu için Tab ile seçilip ok tuşlarıyla 20px taşınabilir; Home ya da çift tıklama paneli köşeye döndürür. Panel sağ alt köşeye göre konumlandığı için çekmece her yerde yukarı açılır; sahneden ve üstteki menüden taşmaması için konum sınırlanır (`sinirla()`). Konum kaydedilmez; sayfa yenilenince panel varsayılan köşeye döner. Dar ekranda panel resmin altında durduğu için tutamak gizlidir.
 
@@ -90,13 +90,20 @@ Başlatmadan önce çalışma, kısa mola, uzun mola süresi ve uzun molanın ka
 ## Tasarım
 
 - **Fikir:** cyberpunk "lofi" çalışma odası; piksel sanat, gece, neon şehir. Renkler masa lambasından alındı ("Lamba" paleti): zemin koyu kahve-mor (#16101C), ana vurgu lambanın amber ışığı (#F2B27A), ikinci vurgu lavanta (#A99BF5; mola ve seçili öğeler). Renkler `css/style.css:16` içindeki `:root` değişkenlerinde.
-- **Yazı tipi:** Chakra Petch (Google Fonts) menü ve metinlerde; köşeli harfleri cyberpunk havasına uyuyor ama okunaklı. Sayaç paneli, mini pencere ve görevlerdeki pomodoro sayıları Jersey 10 (Google Fonts) ile piksel yazılır; Pixelify Sans'ta 2 ile 5 karıştığı için o yalnızca logoda kaldı (`css/style.css:680`). Hepsi Türkçe harfleri destekliyor. Sahnedeki tabela yazıları resmin parçası.
+- **Yazı tipi:** Chakra Petch (Google Fonts) menü ve metinlerde; köşeli harfleri cyberpunk havasına uyuyor ama okunaklı. Sayaç paneli, mini pencere ve görevlerdeki pomodoro sayıları Jersey 10 (Google Fonts) ile piksel yazılır; Pixelify Sans'ta 2 ile 5 karıştığı için o yalnızca logoda kaldı (`css/style.css:697`). Hepsi Türkçe harfleri destekliyor. Sahnedeki tabela yazıları resmin parçası.
 - **İmza an:** Başlamadan önce kız yatakta telefonuna bakıyor, kedi sandalyede uyuyor. "Başlat"a basınca kız kalkıp masaya oturuyor, kedi yatağa geçiyor. Mola başlayınca şafak vuruyor.
 - Hareketi azaltma tercihi açıksa sahne tek kare olarak çizilir, resimler geçişsiz değişir.
 
 ## Ekran görüntüleri
 
-`img/ekran/` klasörüne masaüstü ve telefon görüntüleri eklenecek.
+Görüntüler örnek verilerle çekildi.
+
+| Sayfa | Masaüstü | Telefon |
+|---|---|---|
+| Oda | <img src="img/ekran/oda-masaustu.png" alt="Oda sayfası, masaüstü" width="520"> | <img src="img/ekran/oda-telefon.png" alt="Oda sayfası, telefon" width="180"> |
+| Görevler | <img src="img/ekran/gorevler-masaustu.png" alt="Görevler sayfası, masaüstü" width="520"> | <img src="img/ekran/gorevler-telefon.png" alt="Görevler sayfası, telefon" width="180"> |
+| İstatistik | <img src="img/ekran/istatistik-masaustu.png" alt="İstatistik sayfası, masaüstü" width="520"> | <img src="img/ekran/istatistik-telefon.png" alt="İstatistik sayfası, telefon" width="180"> |
+| Ayarlar | <img src="img/ekran/ayarlar-masaustu.png" alt="Ayarlar sayfası, masaüstü" width="520"> | <img src="img/ekran/ayarlar-telefon.png" alt="Ayarlar sayfası, telefon" width="180"> |
 
 ## Yapay zekâ kullanım beyanı
 
