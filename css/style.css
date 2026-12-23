@@ -994,42 +994,73 @@ body[data-mod="mola"] .evre {
 
 .mini-govde {
   margin: 0;
-  background: var(--panel);
+  background: var(--oda);
+  overflow: hidden;
 }
 
+/* Üstte odanın canlı minyatürü, altta sayaç. Pencere büyüdükçe sahne büyür */
 .mini {
+  position: relative;
   display: grid;
-  gap: 0.55rem;
-  min-height: 100vh;
-  align-content: center;
-  padding: 0.9rem 1.1rem;
-  border-left: 3px solid var(--neon);
+  grid-template-columns: minmax(0, 1fr);   /* uzun görev adı pencereyi taşırmasın */
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100vh;
 }
 
-.mini-govde[data-mod="mola"] .mini {
-  border-left-color: var(--neon-pembe);
+.mini__sahne {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
 }
 
-.mini__tur {
-  color: var(--soluk);
-  font-size: 1.2rem;
-  line-height: 1;
+/* object-fit: cover gibi: katman alanı doldurana kadar büyür, oranı bozulmaz */
+.mini__katman {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, calc(100cqh * 344 / 192));
+  aspect-ratio: 344 / 192;
+  transform: translate(-50%, -50%);
 }
 
-.mini__sayac {
-  font: 400 4rem/0.85 var(--yazi-baslik);
-  font-variant-numeric: tabular-nums;
-  color: var(--metin);
-  text-shadow: 0 0 18px rgba(242, 178, 122, 0.45);
+.mini__katman img,
+.mini__katman video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.mini-govde[data-mod="mola"] .mini__sayac {
-  text-shadow: 0 0 18px rgba(169, 155, 245, 0.5);
+.mini__katman img {
+  image-rendering: pixelated;
+}
+
+.mini__katman video {
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.mini__katman video.onde {
+  opacity: 1;
+}
+
+.mini__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+  padding: 0.6rem 0.8rem 0.7rem;
+  background: var(--oda);
 }
 
 .mini__cubuk {
-  height: 2px;
-  background: var(--cizgi);
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(22, 16, 28, 0.8);
 }
 
 .mini__cubuk span {
@@ -1046,12 +1077,149 @@ body[data-mod="mola"] .evre {
   box-shadow: 0 0 8px var(--neon-pembe);
 }
 
-.mini__dugme {
-  justify-self: start;
-  min-height: 38px;
-  font-size: 1.3rem;
+.mini__bilgi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-height: 28px;
+}
+
+.mini__gorev {
+  overflow: hidden;
+  color: var(--soluk);
+  font: 500 0.9rem/1.3 'Chakra Petch', system-ui, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Turlar kare noktalarla: biten dolu, şimdiki çerçeveli */
+.mini__turlar {
+  display: flex;
+  flex: none;
+  gap: 5px;
+}
+
+.mini__turlar span {
+  width: 8px;
+  height: 8px;
+  background: rgba(245, 236, 226, 0.18);
+}
+
+.mini__turlar .bitti {
+  background: var(--neon);
+}
+
+.mini__turlar .simdi {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--neon);
+}
+
+.mini-govde[data-mod="mola"] .mini__turlar .simdi {
+  background: var(--neon-pembe);
+  box-shadow: none;
+}
+
+.mini__not input {
+  width: 100%;
+  min-height: 28px;
+  padding: 0.1rem 0.6rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  color: var(--metin);
+  font: 400 0.9rem 'Chakra Petch', system-ui, sans-serif;
+}
+
+.mini__not input[aria-invalid="true"] {
+  border-color: var(--hata);
+}
+
+.mini__alt {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.mini__sayac {
+  margin-right: auto;
+  font: 400 3.4rem/0.8 var(--yazi-baslik);
+  font-variant-numeric: tabular-nums;
+  color: var(--metin);
+  text-shadow: 0 0 18px rgba(242, 178, 122, 0.45);
+}
+
+.mini-govde[data-mod="mola"] .mini__sayac {
+  text-shadow: 0 0 18px rgba(169, 155, 245, 0.5);
+}
+
+.mini__alt .dugme {
+  min-height: 36px;
+  padding: 0.2rem 0.8rem;
+  font-size: 1.15rem;
   font-weight: 400;
   line-height: 1;
+  white-space: nowrap;
+}
+
+/* Çalışırken Duraklat ana sayfadaki gibi lavanta olur */
+.mini__alt .dugme--duraklat,
+.mini__alt .dugme--duraklat:hover {
+  background: var(--neon-pembe);
+  border-color: var(--neon-pembe);
+}
+
+/* Tur bitince çerçeve üç kez parlar: ekranın köşesinde bile fark edilir */
+.mini--parla::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 4px var(--neon-pembe), inset 0 0 40px var(--neon-pembe);
+  animation: mini-parla 0.8s ease-in-out 3 both;
+}
+
+.mini-govde[data-mod="calisma"] .mini--parla::after {
+  box-shadow: inset 0 0 0 4px var(--neon), inset 0 0 40px var(--neon);
+}
+
+@keyframes mini-parla {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* Pencere basık yapılırsa oda arkada kalır, sayaç onun üstünde durur */
+@media (max-height: 190px) {
+  .mini {
+    grid-template-rows: minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .mini__sahne {
+    position: absolute;
+    inset: 0;
+  }
+
+  .mini__panel {
+    background: linear-gradient(rgba(22, 16, 28, 0), rgba(22, 16, 28, 0.85) 45%);
+    padding-top: 1.6rem;
+  }
+
+  .mini__cubuk {
+    top: auto;
+    bottom: 0;
+  }
+}
+
+/* Pencere iyice daraltılırsa yalnızca süre ve ana düğme kalır */
+@media (max-width: 319px) {
+  .mini__sayac {
+    font-size: 2.8rem;
+  }
+
+  .mini__alt .dugme--ikincil {
+    display: none;
+  }
 }
 
 /* Çekmece: çark düğmesiyle açılan ek ayarlar. Telefonda sayacın altında açılır */
