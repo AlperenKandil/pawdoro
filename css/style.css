@@ -443,6 +443,11 @@ legend {
 }
 
 
+/* Oda'da mesaj resmin üstüne gelir, okunsun diye zemini koyu olur */
+.masa .durum {
+  background: rgba(22, 16, 28, 0.95);
+}
+
 .durum--hata {
   border-left-color: var(--hata);
 }
@@ -1315,6 +1320,7 @@ body[data-mod="mola"] .ilerleme span {
 
 .radyo__baslik {
   font-size: 1.15rem;
+  font-weight: 700;
 }
 
 .radyo__istasyon {
