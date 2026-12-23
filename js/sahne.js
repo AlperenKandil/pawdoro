@@ -263,22 +263,3 @@ async function sahneyiBaslat() {
   videoyuGuncelle();
   molaVideosunuGuncelle(true);
 }
-
-// Başka sayfaya geçerken video indirmeleri bırakılır; yoksa hattı meşgul tutar ve
-// yeni sayfa saniyelerce bekler. Video kalkınca alttaki resim görünür.
-function videolariBirak(olay) {
-  const link = olay.target.closest('a[href]');
-  const yeniSekme = olay.ctrlKey || olay.metaKey || olay.shiftKey || (link && link.target === '_blank');
-  if (!link || yeniSekme || olay.defaultPrevented || link.getAttribute('href').startsWith('#')) return;
-  document.querySelectorAll('.sahne-video').forEach((video) => {
-    video.removeAttribute('src');
-    video.load();
-  });
-}
-
-document.addEventListener('click', videolariBirak);
-
-// Geri tuşuyla bellekteki hâline dönülürse videolar yeniden gelsin
-window.addEventListener('pageshow', (olay) => {
-  if (olay.persisted) location.reload();
-});
