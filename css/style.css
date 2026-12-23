@@ -2249,6 +2249,105 @@ body[data-mod="mola"] .ilerleme span {
   color: var(--metin);
 }
 
+/* ---------- 9. Ayarlar ve alt bölüm ---------- */
+.ayar-yan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.ayar-kutu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  justify-items: start;
+  padding: 1.5rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 10px;
+}
+
+.ayar-kutu > p:not(.form-sonuc) {
+  color: var(--soluk);
+}
+
+.ayar-kutu .alan,
+.ders-listesi {
+  width: 100%;
+}
+
+.alan input[type="file"] {
+  max-width: 100%;
+  color: var(--soluk);
+  font: 400 0.95rem var(--yazi);
+}
+
+.alan input[type="file"]::file-selector-button {
+  min-height: 40px;
+  margin-right: 0.8rem;
+  padding: 0.3rem 1rem;
+  background: transparent;
+  border: 1px solid var(--soluk);
+  border-radius: 999px;
+  color: var(--metin);
+  font: 700 0.95rem var(--yazi);
+}
+
+.ders-listesi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ders-listesi:empty {
+  display: none;
+}
+
+.ders-satiri {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Dersin rengi, adın solundaki küçük karede */
+.ders-satiri__ad::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 0.6rem;
+  border-radius: 2px;
+  background: var(--ders-renk);
+}
+
+.tehlike {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: start;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 156, 138, 0.35);
+  border-radius: 10px;
+}
+
+.tehlike p {
+  color: var(--soluk);
+}
+
+.alt {
+  border-top: 1px solid var(--cizgi);
+  background: #0C0810;
+}
+
+.alt__ic {
+  max-width: var(--genislik);
+  margin: 0 auto;
+  padding: 1.5rem var(--bosluk);
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--soluk);
+}
+
 /* ---------- 10. Medya sorguları ---------- */
 
 /* Tablet: 640px ve üstü */

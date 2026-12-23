@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayarlar | Pawdoro</title>
+  <meta name="description" content="Çalışma ve mola sürelerini, günlük hedefini ayarla.">
+  <meta name="theme-color" content="#16101C">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- media="print": yavaş internette sayfa yazı tipini beklemesin; ortak.js "all" yapar -->
+  <link id="yazi-tipleri" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&family=Jersey+10&family=Pixelify+Sans:wght@700&display=swap" media="print">
+  <link rel="stylesheet" href="css/style.css?v=82">
+  <link rel="icon" href="img/logo-ikon.png" type="image/png">
+  <script src="js/ortak.js?v=82" defer></script>
+  <script src="js/ses.js?v=82" defer></script>
+  <script src="js/ayarlar.js?v=82" defer></script>
+  <script src="js/yedek.js?v=82" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <noscript><p class="durum durum--hata">Pawdoro'nun çalışması için tarayıcında JavaScript açık olmalı.</p></noscript>
+
+  <header class="ust">
+    <div class="ust__ic">
+      <a class="logo" href="index.html">
+        <span class="logo__kedi" aria-hidden="true"></span>
+        <span class="logo__ad">Pawdoro</span>
+      </a>
+      <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span></span><span></span>
+      </button>
+      <nav id="ana-menu" class="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Oda</a></li>
+          <li><a href="gorevler.html">Görevler</a></li>
+          <li><a href="istatistik.html">İstatistik</a></li>
+          <li><a href="ayarlar.html" aria-current="page">Ayarlar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="sayfa-basi">
+      <h1 class="sayfa-basi__baslik">Ayarlar</h1>
+      <p class="sayfa-basi__metin">Süreleri kendine göre ayarla. Yeni süreler odadaki bir sonraki sayaçta geçerli olur.</p>
+    </section>
+
+    <div class="ayar-duzen">
+      <form id="ayarlar-formu" class="defter" novalidate>
+        <h2 class="defter__baslik">Süreler</h2>
+
+        <div class="alan">
+          <label for="calisma">Çalışma (dakika)</label>
+          <input type="number" id="calisma" name="calisma" required min="10" max="90" aria-describedby="calisma-ipucu calisma-hata">
+          <p class="alan__ipucu" id="calisma-ipucu">10 ile 90 arası. Klasik pomodoro 25 dakikadır.</p>
+          <p class="alan__hata" id="calisma-hata"></p>
+        </div>
+
+        <div class="alan-ikili">
+          <div class="alan">
+            <label for="kisaMola">Kısa mola (dakika)</label>
+            <input type="number" id="kisaMola" name="kisaMola" required min="1" max="15" aria-describedby="kisaMola-hata">
+            <p class="alan__hata" id="kisaMola-hata"></p>
+          </div>
+          <div class="alan">
+            <label for="uzunMola">Uzun mola (dakika)</label>
+            <input type="number" id="uzunMola" name="uzunMola" required min="5" max="45" aria-describedby="uzunMola-hata">
+            <p class="alan__hata" id="uzunMola-hata"></p>
+          </div>
+        </div>
+
+        <h2 class="defter__baslik">Düzen</h2>
+
+        <div class="alan-ikili">
+          <div class="alan">
+            <label for="uzunMolaAraligi">Kaç pomodoroda bir uzun mola</label>
+            <input type="number" id="uzunMolaAraligi" name="uzunMolaAraligi" required min="2" max="8" aria-describedby="uzunMolaAraligi-hata">
+            <p class="alan__hata" id="uzunMolaAraligi-hata"></p>
+          </div>
+          <div class="alan">
+            <label for="gunlukHedef">Günlük hedef (pomodoro)</label>
+            <input type="number" id="gunlukHedef" name="gunlukHedef" required min="1" max="16" aria-describedby="gunlukHedef-hata">
+            <p class="alan__hata" id="gunlukHedef-hata"></p>
+          </div>
+        </div>
+
+        <div class="form-eylem">
+          <button type="submit" class="dugme">Ayarları kaydet</button>
+          <button type="button" class="dugme dugme--ikincil" id="varsayilan">Varsayılana dön</button>
+        </div>
+        <p class="form-sonuc" id="ayar-sonuc" role="status" hidden></p>
+      </form>
+
+      <div class="ayar-yan">
+        <section class="ayar-kutu" aria-labelledby="bildirim-baslik">
+          <h2 id="bildirim-baslik" class="bolum-baslik">Bildirim</h2>
+          <label class="secim"><input type="checkbox" id="bildirim-ac" aria-describedby="bildirim-not"> Süre dolunca masaüstü bildirimi göster</label>
+          <p id="bildirim-not">Başka bir sekmedeyken süre dolarsa haber verir.</p>
+        </section>
+
+        <section class="ayar-kutu" aria-labelledby="dersler-baslik">
+          <h2 id="dersler-baslik" class="bolum-baslik">Eklediğin dersler</h2>
+          <ul class="ders-listesi" id="ders-listesi"></ul>
+          <p id="ders-bos">Henüz ders eklemedin. Görevler sayfasındaki ders listesinden ekleyebilirsin.</p>
+        </section>
+
+        <section class="ayar-kutu" aria-labelledby="yedek-baslik">
+          <h2 id="yedek-baslik" class="bolum-baslik">Yedek</h2>
+          <p>Görevlerin, geçmişin, derslerin ve ayarların yalnızca bu tarayıcıda durur. Yedeği indirip başka bir bilgisayarda yükleyebilirsin.</p>
+          <button type="button" class="dugme dugme--ikincil" id="yedek-indir">Yedeği indir</button>
+          <div class="alan">
+            <label for="yedek-dosya">Yedekten yükle</label>
+            <input type="file" id="yedek-dosya" accept=".json,application/json" aria-describedby="yedek-hata">
+            <p class="alan__hata" id="yedek-hata" role="alert"></p>
+          </div>
+          <p class="form-sonuc" id="yedek-sonuc" role="status" hidden></p>
+        </section>
+
+        <aside class="tehlike" aria-labelledby="tehlike-baslik">
+          <h2 id="tehlike-baslik" class="bolum-baslik">Verileri sil</h2>
+          <p>Görevlerin, notların ve bütün çalışma geçmişin bu tarayıcıdan silinir. Geri alınamaz; önce yedek alabilirsin.</p>
+          <button type="button" class="dugme dugme--tehlike" id="verileri-sil">Görevleri ve geçmişi sil</button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="alt">
+    <div class="alt__ic">
+      <p>Pawdoro, CEN303 Web Mobil Programlama final projesi, <span id="yil">2026</span>.</p>
+      <p>Görevlerin ve çalışma geçmişin yalnızca bu tarayıcıda saklanır.</p>
+    </div>
+  </footer>
+</body>
+</html>
