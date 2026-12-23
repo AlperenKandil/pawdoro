@@ -35,6 +35,7 @@ const Sahne = {
   kalem: null,
   resimler: {},          // durum adı → Image
   hazir: false,
+  videoIzni: false,   // öbür sayfalar önbelleğe inene kadar video istenmez
   hareketYok: false,
   durum: 'bos',          // şu an gösterilen (ya da geçilen) durum
   onceki: 'bos',         // geçişte altta kalan durum
@@ -56,6 +57,7 @@ const Sahne = {
 // Durum değişince biri yavaşça kaybolur, diğeri belirir (CSS opacity geçişi).
 // eski: bir önceki durum. Bekleme → çalışma geçişinde önce başlangıç videosu oynar.
 function videoyuGuncelle(eski) {
+  if (!Sahne.videoIzni) return;
   donguVideosunuAyarla(Sahne.beklemeVideo, 'bos', 'beklemeZamanlayici');
   const basla = Sahne.baslaVideo;
   if (basla && eski === 'bos' && Sahne.durum === 'calisma' && !Sahne.hareketYok) {
@@ -107,6 +109,7 @@ function donguVideosunuAyarla(video, durum, zamanlayici) {
 // başını koyar). Bitince nefes döngüsü onun üstünde belirir ve molanın sonuna kadar
 // döner. ilk: sayfa mola sırasında açıldıysa geçiş atlanır, doğrudan döngü başlar.
 function molaVideosunuGuncelle(ilk) {
+  if (!Sahne.videoIzni) return;
   const gecis = Sahne.molaVideo;
   const dongu = Sahne.molaDongu;
   if (!gecis || !dongu) return;
@@ -138,6 +141,7 @@ function donguyuBaslat() {
 // Beş video birden inmesin: HTML'de hepsi preload="none". Yalnızca o an görünen video
 // iner; birazdan gerekecek olanlar kısa bir beklemeden sonra arkada hazırlanır.
 function siradakiVideolariHazirla() {
+  if (!Sahne.videoIzni) return;
   // Veri tasarrufu açıksa önceden indirme yapılmaz, video gerekince iner
   if (Sahne.hareketYok || (navigator.connection && navigator.connection.saveData)) return;
   const siradaki = {
@@ -260,6 +264,20 @@ async function sahneyiBaslat() {
   }
 
   ciz();
+  await sayfalariBekle();
+  Sahne.videoIzni = true;
   videoyuGuncelle();
   molaVideosunuGuncelle(true);
+  siradakiVideolariHazirla();
+}
+
+// index.html'deki prefetch bağlantılarının inmesini bekler, en çok 3 saniye. Videolar aynı
+// anda başlasaydı hattı doldurur, menüden geçilen sayfa saniyelerce beklerdi.
+async function sayfalariBekle() {
+  const baglantilar = [...document.querySelectorAll('link[rel="prefetch"]')];
+  if (!baglantilar.length || !baglantilar[0].relList.supports('prefetch')) return;
+  const son = performance.now() + 3000;
+  while (performance.now() < son && baglantilar.some((b) => !performance.getEntriesByName(b.href).length)) {
+    await new Promise((tamam) => setTimeout(tamam, 50));
+  }
 }
