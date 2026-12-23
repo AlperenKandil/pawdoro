@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Canlı site | `https://KULLANICI.github.io/pawdoro/` (yayınlanınca doldur) |
-| GitHub | `https://github.com/KULLANICI/pawdoro` (doldur) |
+| Canlı site | https://alperenkandil.github.io/pawdoro/ |
+| GitHub | https://github.com/AlperenKandil/pawdoro |
 | Öğrenci | Alperen Kandil |
 
 Ders çalışan öğrenciler için atmosferik bir pomodoro sitesi. Ekranda piksel sanatla çizilmiş bir oda var: yağmurlu, neon ışıklı bir şehre bakan pencere, masada eski bir monitör, raf, yatak ve bir kedi. Sayaç başlamadan önce bir kız yatakta telefonuna bakıyor, kedi sandalyede uyuyor. Sayacı başlatınca kız kalkıp masaya oturuyor ve bilgisayarda çalışmaya başlıyor; kedi yatağa geçiyor. Mola gelince yağmur diniyor, pencereden şafak vuruyor, kız gerinip başını masaya koyuyor, kedi kıvrılıp uyuyor. Yağmur, rüzgâr ve şömine sesleri tarayıcıda üretiliyor. Görevlerini yazıyorsun, her biten pomodoro seçili göreve sayılıyor ve istatistik sayfasında grafiğe dönüşüyor.
