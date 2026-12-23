@@ -559,6 +559,619 @@ legend {
   gap: 0.6rem;
 }
 
+/* ---------- 5. Oda ---------- */
+/* Sahne ekranın büyük kısmını kaplar. Kontroller küçük bir panel:
+   telefonda sahnenin altında, geniş ekranda resmin sağ alt köşesine biner. */
+.oda {
+  padding: 1rem var(--bosluk) 2.5rem;
+}
+
+.oda__cerceve {
+  position: relative;
+  /* Ekrana sığsın: yükseklik görünür alanı aşmasın, oran 344:192 kalsın */
+  width: min(100%, max(36rem, calc((100svh - 6.5rem) * 344 / 192)));
+  margin: 0 auto;
+}
+
+/* Piksel sahne: küçük canvas büyütülür, pikseller bulanıklaşmaz */
+.sahne {
+  display: block;
+  width: 100%;
+  aspect-ratio: 344 / 192;
+  image-rendering: pixelated;
+  background: #16101C;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--cizgi), 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* Gece döngüsü: çalışırken resmin tam üstünde oynayan video.
+   İlk karesi gece resmiyle aynı olduğu için belirmesi fark edilmez. */
+.sahne-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 344 / 192;
+  object-fit: cover;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+
+.sahne-video.oynuyor {
+  opacity: 1;
+}
+
+/* Başlangıç videosu Başlat'a basınca anında görünür: ilk karesi bekleme
+   videosuyla aynı olduğu için geçiş fark edilmez, hareketin başı da kaçmaz */
+#basla-video.oynuyor {
+  transition: none;
+}
+
+/* Kediyi sev: sahnenin üstünde, onunla aynı oranda büyüyen görünmez bir katman.
+   Düğmenin yeri 344 × 192'lik resmin yüzdesi olarak yazılır, her ekranda kediye denk gelir */
+.kedi-alani {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 344 / 192;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kedi-alani__resim {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  aspect-ratio: 344 / 192;
+  transform: translate(-50%, -50%);
+}
+
+.kedi {
+  position: absolute;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: var(--imlec-el);
+  pointer-events: auto;
+}
+
+.kedi[data-yer="bos"] { left: 39.5%; top: 74%; width: 15.5%; height: 17%; }
+.kedi[data-yer="calisma"] { left: 72%; top: 57%; width: 12.5%; height: 18%; }
+.kedi[data-yer="mola"] { left: 72%; top: 61%; width: 13%; height: 16%; }
+
+/* Geçiş videolarında kedi yürüyor, yeri belli değil */
+.oda__cerceve:has(#basla-video.oynuyor) .kedi,
+.oda__cerceve:has(#mola-video.oynuyor):not(:has(#mola-dongu.oynuyor)) .kedi {
+  visibility: hidden;
+}
+
+.kalp {
+  position: absolute;
+  top: 0;
+  width: 28px;
+  height: 24px;
+  margin-left: -14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23F58FB0' d='M1 0h2v1h1v-1h2v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1z'/%3E%3Cpath fill='%23fff' d='M1 1h1v1h-1z'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+  animation: kalp-yuksel 1.2s steps(12) forwards;
+}
+
+@keyframes kalp-yuksel {
+  from { transform: translateY(0); opacity: 1; }
+  60% { opacity: 1; }
+  to { transform: translateY(-48px); opacity: 0; }
+}
+
+/* Yalnızca ekran okuyucular için (görünmez ama okunur) */
+.gorunmez {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.masa {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+/* Kontrol paneli: tür, kalan süre ve düğmeler */
+/* Sayaç paneli piksel yazı tipiyle yazılır: içindeki her öğe (sayı, tür, düğmeler)
+   --yazi değişkenini kullandığı için değişkeni burada değiştirmek yeterli. */
+.kontrol,
+.mini-govde {
+  --yazi: var(--yazi-piksel);
+  --yazi-baslik: var(--yazi-piksel);
+}
+
+.kontrol {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.9rem 1rem 0.8rem;
+  background: rgba(22, 16, 28, 0.88);
+  border: 1px solid var(--cizgi);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Paneli taşıma tutamağı (js/tasima.js): yalnızca geniş ekranda görünür */
+.tutamak {
+  display: none;
+}
+
+/* İlerleme: panelin üst kenarında ince neon çizgi */
+.ilerleme {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+}
+
+.ilerleme span {
+  display: block;
+  height: 100%;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms linear;
+}
+
+/* Şu anki evre: çalışma turu ya da mola türü */
+.evre {
+  font-family: var(--yazi);
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--soluk);
+}
+
+body[data-mod="mola"] .evre {
+  color: var(--neon-pembe);
+}
+
+
+/* Tür seçimi: çalışma, kısa mola, uzun mola. Sıra kendiliğinden de ilerler. */
+.kontrol__ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem 0.8rem;
+}
+
+.modlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.mod {
+  min-height: 32px;
+  padding: 0.15rem 0.7rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--soluk);
+  font: 400 1.2rem/1 var(--yazi);
+  cursor: var(--imlec-el);
+  transition: color var(--gecis), border-color var(--gecis);
+}
+
+.mod:hover {
+  color: var(--metin);
+}
+
+.mod.aktif {
+  color: var(--metin);
+  border-color: var(--neon-pembe);
+}
+
+/* Çalışılan görev: hep görünür, tıklayınca seçim açılır */
+.gorev-satiri {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.3rem 0.8rem;
+  background: rgba(245, 236, 226, 0.05);
+  border: 1px dashed var(--cizgi);
+  border-radius: 6px;
+  color: var(--soluk);
+  font: 500 0.95rem 'Chakra Petch', system-ui, sans-serif;   /* görev adı piksel değil: uzun adlar rahat okunsun */
+  text-align: left;
+  cursor: var(--imlec-el);
+  transition: color var(--gecis), border-color var(--gecis);
+}
+
+.gorev-satiri:hover {
+  color: var(--metin);
+  border-color: var(--soluk);
+}
+
+.gorev-satiri--secili {
+  border-style: solid;
+  color: var(--metin);
+}
+
+.gorev-satiri__ad {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gorev-satiri__sayi {
+  margin-left: auto;
+  color: var(--neon);
+  font: 400 1.25rem/1 var(--yazi-piksel);
+}
+
+/* Aklıma geldi: çalışırken tek satırlık not. Telefonda düğmelerin altında durur,
+   böylece Başlat'a basınca düğmeler yerinden oynamaz */
+.not-formu {
+  order: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem;
+}
+
+.not-formu input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.3rem 0.8rem;
+  background: rgba(14, 10, 18, 0.6);
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  color: var(--metin);
+  font: 400 1rem 'Chakra Petch', system-ui, sans-serif;
+}
+
+.not-formu input::placeholder {
+  color: var(--soluk);
+}
+
+.not-formu input[aria-invalid="true"] {
+  border-color: var(--hata);
+}
+
+.not-formu__ekle,
+.not__gorev {
+  padding: 0.3rem 0.8rem;
+  background: transparent;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  color: var(--metin);
+  font: 500 0.95rem 'Chakra Petch', system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: var(--imlec-el);
+  transition: border-color var(--gecis);
+}
+
+.not-formu__ekle:hover,
+.not__gorev:hover {
+  border-color: var(--soluk);
+}
+
+.not-formu .alan__hata {
+  grid-column: 1 / -1;
+}
+
+.not-formu .alan__hata:empty {
+  display: none;
+}
+
+/* Molada çıkan not kartı; çok not varsa içi kayar */
+.notlar {
+  order: 1;
+  flex: 0 1 auto;
+  max-height: 14rem;
+  overflow-y: auto;
+  padding: 0.8rem 1rem;
+  background: rgba(22, 16, 28, 0.95);
+  border: 1px solid rgba(169, 155, 245, 0.5);
+  border-radius: 8px;
+}
+
+.notlar__baslik {
+  font-size: 1rem;
+}
+
+.notlar__liste {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+}
+
+.not {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+}
+
+.not__metin {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.kontrol__alt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+}
+
+.sayac {
+  font-family: var(--yazi-baslik);
+  font-size: clamp(3.8rem, 18vw, 5rem);
+  font-weight: 400;
+  line-height: 0.85;
+  font-variant-numeric: tabular-nums;
+  color: var(--metin);
+  text-shadow: 0 0 18px rgba(242, 178, 122, 0.45);
+  transition: text-shadow var(--oda-gecisi);
+}
+
+.sayac-dugmeleri {
+  display: flex;
+  flex-wrap: wrap;   /* dar ekranda düğmeler alt satıra geçer */
+  gap: 0.4rem;
+}
+
+.sayac-dugmeleri .dugme {
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;   /* "Molayı atla" iki satıra bölünmesin */
+}
+
+#baslat {
+  min-width: 6.5rem;
+}
+
+/* Sayaç çalışırken Başlat düğmesi "Duraklat" olur ve pembeye döner */
+#baslat.dugme--duraklat {
+  background: var(--neon-pembe);
+  border-color: var(--neon-pembe);
+}
+
+#baslat.dugme--duraklat:hover {
+  background: #C4BAFA;
+  border-color: #C4BAFA;
+  box-shadow: 0 0 18px rgba(169, 155, 245, 0.45);
+}
+
+/* Yuvarlak düğmeler: küçük pencere ve ayarlar. Ayarlar açılınca simge × olur */
+.sayac-dugmeleri .arti {
+  width: 44px;
+  padding: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.arti__kapat,
+.arti[aria-expanded="true"] .arti__ayar {
+  display: none;
+}
+
+.arti[aria-expanded="true"] .arti__kapat {
+  display: block;
+}
+
+.arti[aria-expanded="true"] {
+  border-color: var(--neon);
+}
+
+/* Küçük pencere düğmesi ve açılan pencerenin içi (js/kucukpencere.js) */
+#mini-dugmesi[aria-pressed="true"] {
+  border-color: var(--neon-pembe);
+  color: var(--neon-pembe);
+}
+
+.mini-govde {
+  margin: 0;
+  background: var(--panel);
+}
+
+.mini {
+  display: grid;
+  gap: 0.55rem;
+  min-height: 100vh;
+  align-content: center;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--neon);
+}
+
+.mini-govde[data-mod="mola"] .mini {
+  border-left-color: var(--neon-pembe);
+}
+
+.mini__tur {
+  color: var(--soluk);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.mini__sayac {
+  font: 400 4rem/0.85 var(--yazi-baslik);
+  font-variant-numeric: tabular-nums;
+  color: var(--metin);
+  text-shadow: 0 0 18px rgba(242, 178, 122, 0.45);
+}
+
+.mini-govde[data-mod="mola"] .mini__sayac {
+  text-shadow: 0 0 18px rgba(169, 155, 245, 0.5);
+}
+
+.mini__cubuk {
+  height: 2px;
+  background: var(--cizgi);
+}
+
+.mini__cubuk span {
+  display: block;
+  height: 100%;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.mini-govde[data-mod="mola"] .mini__cubuk span {
+  background: var(--neon-pembe);
+  box-shadow: 0 0 8px var(--neon-pembe);
+}
+
+.mini__dugme {
+  justify-self: start;
+  min-height: 38px;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* Çekmece: çark düğmesiyle açılan ek ayarlar. Telefonda sayacın altında açılır */
+.cekmece {
+  order: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(22, 16, 28, 0.95);
+  border: 1px solid var(--cizgi);
+  border-radius: 8px;
+}
+
+
+.cekmece .kurulum {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.cekmece .kurulum legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+}
+
+.alan__baglanti {
+  font-size: 0.92rem;
+}
+
+.gunluk {
+  color: var(--soluk);
+  font-size: 0.95rem;
+}
+
+.mola-onerisi {
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  background: rgba(30, 10, 30, 0.88);
+  border: 1px solid rgba(169, 155, 245, 0.5);
+}
+
+
+body[data-mod="mola"] .sayac {
+  text-shadow: 0 0 18px rgba(169, 155, 245, 0.5);
+}
+
+body[data-mod="mola"] .ilerleme span {
+  background: var(--neon-pembe);
+  box-shadow: 0 0 8px var(--neon-pembe);
+}
+
+/* Oturum kurulumu: başlamadan önce çalışma ve mola süresi seçilir */
+.kurulum {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 520px;
+  margin: 0;
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid var(--cizgi);
+  border-left: 3px solid var(--neon-pembe);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.kurulum legend {
+  padding: 0 0.4rem;
+  font-size: 1rem;
+}
+
+
+.hazirlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.hazir {
+  min-height: 40px;
+  padding: 0.35rem 0.9rem;
+  background: transparent;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  color: var(--metin);
+  font: 500 0.95rem var(--yazi);
+  font-variant-numeric: tabular-nums;
+  cursor: var(--imlec-el);
+  transition: border-color var(--gecis), box-shadow var(--gecis);
+}
+
+.hazir:hover {
+  border-color: var(--soluk);
+}
+
+.hazir.aktif {
+  border-color: var(--neon-pembe);
+  box-shadow: 0 0 10px rgba(169, 155, 245, 0.35);
+}
+
+.kurulum__alanlar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.secim {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  cursor: var(--imlec-el);
+}
+
+.secim input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--neon);
+}
+
+.kurulum__ozet {
+  font-size: 0.9rem;
+  color: var(--soluk);
+}
+
 /* ---------- 10. Medya sorguları ---------- */
 
 /* Tablet: 640px ve üstü */
