@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Görevler | Pawdoro</title>
+  <meta name="description" content="Bugün çalışacaklarını yaz; her pomodoro seçili göreve sayılır.">
+  <meta name="theme-color" content="#16101C">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- media="print": yavaş internette sayfa yazı tipini beklemesin; ortak.js "all" yapar -->
+  <link id="yazi-tipleri" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&family=Jersey+10&family=Pixelify+Sans:wght@700&display=swap" media="print">
+  <link rel="stylesheet" href="css/style.css?v=82">
+  <link rel="icon" href="img/logo-ikon.png" type="image/png">
+  <script src="js/ortak.js?v=82" defer></script>
+  <script src="js/ses.js?v=82" defer></script>
+  <script src="js/gorevler.js?v=82" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <noscript><p class="durum durum--hata">Pawdoro'nun çalışması için tarayıcında JavaScript açık olmalı.</p></noscript>
+
+  <header class="ust">
+    <div class="ust__ic">
+      <a class="logo" href="index.html">
+        <span class="logo__kedi" aria-hidden="true"></span>
+        <span class="logo__ad">Pawdoro</span>
+      </a>
+      <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span></span><span></span>
+      </button>
+      <nav id="ana-menu" class="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Oda</a></li>
+          <li><a href="gorevler.html" aria-current="page">Görevler</a></li>
+          <li><a href="istatistik.html">İstatistik</a></li>
+          <li><a href="ayarlar.html">Ayarlar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="sayfa-basi sayfa-basi--gorev">
+      <h1 class="sayfa-basi__baslik">Görevler</h1>
+      <p class="gorev-ozet" id="gorev-ozet" aria-live="polite">Görevler yükleniyor…</p>
+    </section>
+
+    <div class="gorev-duzen">
+      <form id="gorev-formu" class="yazici" novalidate>
+        <div class="alan yazici__ad">
+          <label for="gorev-adi" id="gorev-adi-etiketi">Ne çalışacaksın?</label>
+          <input type="text" id="gorev-adi" name="ad" required minlength="3" maxlength="60" placeholder="ör. Grid ve Flexbox tekrarı" autocomplete="off" aria-describedby="gorev-adi-hata">
+          <p class="alan__hata" id="gorev-adi-hata"></p>
+        </div>
+
+        <div class="yazici__ayrinti">
+          <div class="alan">
+            <label for="gorev-ders">Ders</label>
+            <div class="ders-kutusu" id="ders-kutusu">
+              <select id="gorev-ders" name="ders" required aria-describedby="gorev-ders-hata">
+                <option value="">Ders seç</option>
+                <option value="__yeni__">+ Yeni ders ekle</option>
+              </select>
+            </div>
+            <p class="alan__hata" id="gorev-ders-hata"></p>
+          </div>
+
+          <fieldset class="tahmin" id="gorev-tahmin" aria-describedby="gorev-tahmin-ipucu gorev-tahmin-hata">
+            <legend>Kaç pomodoro?</legend>
+            <div class="tahmin__bloklar" id="tahmin-bloklar"></div>
+            <p class="alan__ipucu" id="gorev-tahmin-ipucu">2 pomodoro, yaklaşık 50 dk</p>
+            <p class="alan__hata" id="gorev-tahmin-hata"></p>
+          </fieldset>
+
+          <div class="alan">
+            <label for="gorev-tarih">Son gün</label>
+            <input type="date" id="gorev-tarih" name="tarih" aria-describedby="gorev-tarih-ipucu gorev-tarih-hata">
+            <p class="alan__ipucu" id="gorev-tarih-ipucu">İsteğe bağlı</p>
+            <p class="alan__hata" id="gorev-tarih-hata"></p>
+          </div>
+
+          <fieldset class="yeni-ders" id="yeni-ders" hidden>
+            <legend>Yeni ders</legend>
+            <div class="alan">
+              <label for="yeni-ders-adi">Dersin adı</label>
+              <input type="text" id="yeni-ders-adi" minlength="2" maxlength="30" autocomplete="off" placeholder="ör. Fizik" aria-describedby="yeni-ders-adi-hata">
+              <p class="alan__hata" id="yeni-ders-adi-hata"></p>
+            </div>
+            <div class="renk-secimi" role="radiogroup" aria-label="Dersin rengi" id="renk-secimi"></div>
+            <div class="yeni-ders__dugmeler">
+              <button type="button" class="dugme" id="yeni-ders-kaydet">Dersi ekle</button>
+              <button type="button" class="dugme dugme--ikincil" id="yeni-ders-vazgec">Vazgeç</button>
+            </div>
+          </fieldset>
+          <div class="yazici__ekle">
+            <button type="submit" class="dugme" id="gorev-kaydet">Görevi ekle</button>
+            <button type="button" class="dugme dugme--ikincil" id="duzenle-vazgec" hidden>Vazgeç</button>
+          </div>
+        </div>
+        <p class="form-sonuc" id="gorev-sonuc" role="status" hidden></p>
+      </form>
+
+      <section class="gorev-liste" aria-labelledby="liste-baslik">
+        <h2 id="liste-baslik" class="gorunmez">Görev listesi</h2>
+        <div class="suzgec" role="search" aria-label="Görevleri süz">
+          <div class="alan suzgec__arama">
+            <label for="arama" class="gorunmez">Görev ara</label>
+            <input type="search" id="arama" placeholder="Görev ara" autocomplete="off">
+          </div>
+          <fieldset class="parcali" id="durum-secimi">
+            <legend class="gorunmez">Göster</legend>
+            <label><input type="radio" name="durum" value="bekleyen" checked><span>Bekleyenler</span></label>
+            <label><input type="radio" name="durum" value="biten"><span>Bitenler</span></label>
+            <label><input type="radio" name="durum" value="hepsi"><span>Hepsi</span></label>
+          </fieldset>
+          <fieldset class="ders-secimi" id="ders-secimi">
+            <legend class="gorunmez">Ders</legend>
+            <button type="button" class="cip aktif" data-ders="" aria-pressed="true">Bütün dersler</button>
+          </fieldset>
+        </div>
+        <div id="gorev-durum" class="durum" hidden></div>
+        <div class="gorev-gruplari" id="gorev-listesi"></div>
+        <p class="bos-mesaj" id="gorev-bos" hidden></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="alt">
+    <div class="alt__ic">
+      <p>Pawdoro, CEN303 Web Mobil Programlama final projesi, <span id="yil">2026</span>.</p>
+      <p>Görevlerin ve çalışma geçmişin yalnızca bu tarayıcıda saklanır.</p>
+    </div>
+  </footer>
+</body>
+</html>

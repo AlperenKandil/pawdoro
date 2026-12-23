@@ -1388,6 +1388,522 @@ body[data-mod="mola"] .ilerleme span {
   color: var(--soluk);
 }
 
+/* ---------- 7. Görevler ---------- */
+.gorev-duzen,
+.ayar-duzen {
+  max-width: var(--genislik);
+  margin: 0 auto 4rem;
+  padding: 0 var(--bosluk);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* Görevler tek sütun: önce yazma alanı, altında süzgeç ve gruplar */
+.gorev-duzen {
+  max-width: calc(52rem + 2 * var(--bosluk));   /* başlıkla aynı hizada */
+  gap: 2.75rem;
+}
+
+.sayfa-basi--gorev {
+  max-width: calc(52rem + 2 * var(--bosluk));
+  padding-bottom: 1.75rem;
+}
+
+/* Özet cümle: bekleyen görev ve kalan süre */
+.gorev-ozet {
+  font-size: 1.1rem;
+  color: var(--soluk);
+}
+
+/* Yazma alanı: soru büyük yazılır, ayrıntılar altında tek satırda */
+.yazici {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem clamp(1rem, 3vw, 1.75rem) 1.6rem;
+  background: var(--panel);
+  border: 1px solid var(--cizgi);
+  border-radius: 14px;
+}
+
+.yazici__ad label {
+  font-family: var(--yazi-baslik);
+  font-size: var(--boy-3);
+  line-height: 1.2;
+}
+
+.yazici__ad input {
+  min-height: 56px;
+  margin-top: 0.35rem;
+  padding: 0.6rem 1rem;
+  font-size: 1.15rem;
+  border-radius: 10px;
+}
+
+.yazici__ayrinti {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+
+.yazici__ekle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+
+/* Pomodoro tahmini: sekiz piksel blok; seçilene kadar olanlar dolar */
+.tahmin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tahmin__bloklar {
+  display: flex;
+  gap: 4px;
+  margin-top: 0.3rem;
+}
+
+.tahmin__blok {
+  position: relative;
+  width: 30px;
+  height: 44px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid var(--cizgi);
+  border-radius: 2px;
+  cursor: var(--imlec-el);
+  transition: background var(--gecis), border-color var(--gecis);
+}
+
+.tahmin__blok input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: var(--imlec-el);
+}
+
+.tahmin__blok:hover {
+  border-color: var(--neon);
+}
+
+/* Dolu blok: amber, üstte açık bir piksel şerit (sayaçtaki gibi ışıklı) */
+.tahmin__blok--dolu {
+  background: var(--neon);
+  border-color: var(--neon);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.28), inset 0 -4px 0 rgba(0, 0, 0, 0.18);
+}
+
+.tahmin__blok:has(input:focus-visible) {
+  outline: 2px solid var(--metin);
+  outline-offset: 2px;
+}
+
+.tahmin[aria-invalid="true"] .tahmin__blok {
+  border-color: var(--hata);
+}
+
+/* Ders seçimi: seçili dersin rengi solda küçük kare olarak görünür */
+.ders-kutusu {
+  --ders-renk: transparent;
+  position: relative;
+  display: grid;
+}
+
+.ders-kutusu select {
+  width: 100%;
+}
+
+.ders-kutusu--renkli::before {
+  content: "";
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  background: var(--ders-renk);
+  pointer-events: none;
+}
+
+.ders-kutusu--renkli select {
+  padding-left: 2rem;
+}
+
+/* Yeni ders alanı: formun altında açılır, ad ve renk seçilir */
+.yeni-ders {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 1rem 1.1rem 1.1rem;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px dashed var(--cizgi);
+  border-radius: 10px;
+}
+
+
+.yeni-ders legend {
+  padding: 0 0.3rem;
+}
+
+.renk-secimi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.renk-secimi__renk {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  background: var(--renk);
+  border: 3px solid transparent;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+  cursor: var(--imlec-el);
+  transition: border-color var(--gecis), transform var(--gecis);
+}
+
+.renk-secimi__renk input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: var(--imlec-el);
+}
+
+.renk-secimi__renk:hover {
+  transform: translateY(-2px);
+}
+
+.renk-secimi__renk:has(input:checked) {
+  border-color: var(--oda);
+  outline: 2px solid var(--metin);
+  outline-offset: 1px;
+  transform: scale(1.08);
+}
+
+.renk-secimi__renk:has(input:focus-visible) {
+  outline: 2px solid var(--neon);
+  outline-offset: 2px;
+}
+
+.yeni-ders__dugmeler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Süzgeç: arama, üç parçalı durum düğmesi ve ders çipleri */
+.gorev-liste {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.suzgec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.suzgec__arama {
+  flex: 1 1 14rem;
+}
+
+.parcali {
+  display: inline-flex;
+  margin: 0;
+  padding: 3px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+}
+
+.parcali label {
+  position: relative;
+}
+
+.parcali input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: var(--imlec-el);
+}
+
+.parcali span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  color: var(--soluk);
+  font-weight: 500;
+  transition: background var(--gecis), color var(--gecis);
+}
+
+.parcali label:hover span {
+  color: var(--metin);
+}
+
+.parcali input:checked + span {
+  background: var(--neon-pembe);
+  color: var(--murekkep);
+  font-weight: 700;
+}
+
+.parcali input:focus-visible + span {
+  outline: 2px solid var(--metin);
+  outline-offset: 2px;
+}
+
+.ders-secimi {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Ders çipinin başında dersin rengi */
+.ders-secimi .cip[data-ders]:not([data-ders=""])::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.45rem;
+  background: var(--ders-renk);
+  vertical-align: 1px;
+}
+
+/* Gruplar: son güne göre başlık ve sayısı */
+.gorev-gruplari {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.gorev-grubu__baslik {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--cizgi);
+  font-family: var(--yazi-baslik);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.gorev-grubu__sayi {
+  font-family: var(--yazi-piksel);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--soluk);
+}
+
+.gorevler {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gorev {
+  --ders-renk: var(--soluk);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding: 0.7rem 0.25rem 0.7rem 0.5rem;
+  border-bottom: 1px solid rgba(242, 178, 122, 0.08);
+  border-radius: 8px;
+  transition: background var(--gecis);
+}
+
+.gorev:hover {
+  background: rgba(242, 234, 223, 0.035);
+}
+
+/* Onay kutusu: kare piksel kutu, işaretlenince amber dolar */
+.gorev__kutu {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 2px solid var(--soluk);
+  border-radius: 3px;
+  cursor: var(--imlec-el);
+  transition: background var(--gecis), border-color var(--gecis);
+}
+
+.gorev__kutu:hover {
+  border-color: var(--neon);
+}
+
+.gorev__kutu:checked {
+  background: var(--neon);
+  border-color: var(--neon);
+}
+
+.gorev__kutu:checked::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  margin-top: -2px;
+  border: solid var(--murekkep);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.gorev__yazi {
+  display: grid;
+  gap: 0.15rem;
+  cursor: var(--imlec-el);
+}
+
+.gorev__ad {
+  font-weight: 700;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.gorev__alt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  font-size: 0.9rem;
+  color: var(--soluk);
+}
+
+/* Ders adı, dersin rengindeki küçük kareyle başlar */
+.gorev__ders::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.4rem;
+  background: var(--ders-renk);
+  vertical-align: 1px;
+}
+
+.gorev--gecikti .gorev__tarih {
+  color: var(--hata);
+  font-weight: 700;
+}
+
+.gorev--bitti .gorev__ad {
+  text-decoration: line-through;
+  color: var(--soluk);
+}
+
+/* İlerleme: küçük piksel bloklar ve "yapılan/tahmin" sayısı */
+.gorev__pomodoro {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.gorev__bloklar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  max-width: 98px;
+}
+
+.blok {
+  width: 9px;
+  height: 14px;
+  border: 2px solid rgba(175, 161, 149, 0.55);
+  border-radius: 1px;
+}
+
+.blok--dolu {
+  background: var(--neon);
+  border-color: var(--neon);
+}
+
+.gorev__sayi {
+  min-width: 1.8em;
+  font-family: var(--yazi-piksel);
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--soluk);
+  text-align: right;
+}
+
+/* Satırın sağındaki düğmeler: Çalış, Düzenle, sil */
+.gorev__eylemler {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.gorev__eylem {
+  min-height: 36px;
+  padding: 0.2rem 0.7rem;
+  background: transparent;
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+  color: var(--metin);
+  font: 500 0.9rem var(--yazi);
+  transition: background var(--gecis), border-color var(--gecis), color var(--gecis);
+}
+
+.gorev__eylem:hover {
+  border-color: var(--neon);
+  color: var(--neon);
+}
+
+/* Düzenlerken form lavanta çerçeveyle ayrılır */
+.yazici--duzenle {
+  border-color: var(--neon-pembe);
+}
+
+/* Sil düğmesi hep görünür ama soluk; satırın üstüne gelince belirginleşir */
+.gorev__sil {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--soluk);
+  font: 500 1.35rem/1 var(--yazi);
+  cursor: var(--imlec-el);
+  opacity: 0.7;
+  transition: opacity var(--gecis), color var(--gecis), border-color var(--gecis);
+}
+
+.gorev:hover .gorev__sil,
+.gorev__sil:focus-visible,
+.biten:hover .gorev__sil {
+  opacity: 1;
+}
+
+.gorev__sil:hover {
+  border-color: var(--hata);
+  color: var(--hata);
+}
+
+/* Dokunmatik cihazda üstüne gelme yok; sil düğmesi soluk kalmasın */
+@media (hover: none) {
+  .gorev__sil {
+    opacity: 1;
+  }
+}
+
 /* ---------- 10. Medya sorguları ---------- */
 
 /* Tablet: 640px ve üstü */
