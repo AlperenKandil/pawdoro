@@ -518,6 +518,12 @@ function olaylariBagla() {
     document.getElementById('gorev-adi').focus();
   });
 
+  // Hata görünürken yazdıkça yeniden denetlenir. Hata ancak alandan çıkınca silinseydi, düğmeye
+  // basıldığı anda form kayar ve ilk tıklama boşa giderdi
+  form.addEventListener('input', (olay) => {
+    if (KURALLAR[olay.target.id] && olay.target.getAttribute('aria-invalid') === 'true') alaniDenetle(olay.target.id);
+  });
+
   // Alanı terk edince o alan denetlenir
   form.addEventListener('focusout', (olay) => {
     if (KURALLAR[olay.target.id] && olay.target.value) alaniDenetle(olay.target.id);
