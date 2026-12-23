@@ -1904,6 +1904,351 @@ body[data-mod="mola"] .ilerleme span {
   }
 }
 
+/* ---------- 8. İstatistik ---------- */
+.alan--kisa {
+  min-width: 200px;
+}
+
+.ozet,
+.grafik-bolum {
+  max-width: var(--genislik);
+  margin: 0 auto;
+  padding: 0 var(--bosluk);
+}
+
+#ist-durum {
+  max-width: var(--genislik);
+  margin: 0 auto 1rem;
+}
+
+.ozet__liste {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--cizgi);
+  border: 1px solid var(--cizgi);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.ozet__oge {
+  padding: 1rem 1.2rem;
+  background: var(--oda);
+}
+
+/* Telefonda 2 sütun: tek kalan son kart iki sütunu kaplar */
+.ozet__oge:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.ozet__oge dt {
+  font-size: 0.9rem;
+  color: var(--soluk);
+}
+
+.ozet__oge dd {
+  margin: 0;
+  font-family: var(--yazi-baslik);
+  font-size: var(--boy-3);
+  line-height: 1.2;
+}
+
+.grafik-bolum {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.grafik {
+  margin: 0;
+}
+
+.grafik__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.grafik__cubuk {
+  fill: rgba(242, 178, 122, 0.4);
+}
+
+.grafik__cubuk--hedef {
+  fill: var(--lamba);
+}
+
+.grafik__hedef {
+  stroke: var(--soluk);
+  stroke-width: 1;
+  stroke-dasharray: 5 5;
+}
+
+.grafik__etiket {
+  fill: var(--soluk);
+  font: 500 13px var(--yazi);
+  text-anchor: middle;
+}
+
+.grafik__deger {
+  fill: var(--metin);
+  font: 500 13px var(--yazi);
+  text-anchor: middle;
+}
+
+.grafik__gun {
+  min-height: 1.6em;   /* yazı gelince sayfa kaymasın */
+  color: var(--neon);
+}
+
+.grafik__not {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--soluk);
+}
+
+.dagilim {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.dagilim__satir {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr) 9rem;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dagilim__cubuk {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--ders-renk);
+  transform: scaleX(var(--oran));
+  transform-origin: left;
+}
+
+.dagilim__sure {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--soluk);
+}
+
+.grafik-bolum:last-child {
+  margin-bottom: 4rem;
+}
+
+/* Önceki dönemle kıyas cümlesi */
+.ozet__kiyas {
+  margin-top: 0.8rem;
+  color: var(--soluk);
+}
+
+/* Takvim ve ders dağılımı geniş ekranda yan yana */
+.ist-ikili {
+  max-width: var(--genislik);
+  margin: 0 auto;
+  padding: 0 var(--bosluk);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 4rem;
+  align-items: start;
+}
+
+.ist-ikili .grafik-bolum {
+  width: 100%;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+/* Çalışma takvimi: 16 hafta, her kare bir gün */
+.takvim-kutu {
+  --kare-arasi: 4px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 0.6rem;
+  max-width: 34rem;
+  font-size: 0.8rem;
+  color: var(--soluk);
+}
+
+.takvim-aylar {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: var(--kare-arasi);
+  min-height: 1.2em;
+}
+
+.takvim-aylar span {
+  white-space: nowrap;
+}
+
+.takvim-gunler {
+  display: grid;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: var(--kare-arasi);
+  align-items: center;
+  line-height: 1;
+}
+
+.takvim-gunler span:nth-child(1) { grid-row: 1; }
+.takvim-gunler span:nth-child(2) { grid-row: 3; }
+.takvim-gunler span:nth-child(3) { grid-row: 5; }
+
+.takvim {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, auto);
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: var(--kare-arasi);
+}
+
+.takvim__gun {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: rgba(242, 234, 223, 0.07);
+}
+
+.takvim__gun[data-duzey="1"] { background: rgba(242, 178, 122, 0.3); }
+.takvim__gun[data-duzey="2"] { background: rgba(242, 178, 122, 0.52); }
+.takvim__gun[data-duzey="3"] { background: rgba(242, 178, 122, 0.76); }
+.takvim__gun[data-duzey="4"] { background: #FFD3A6; }
+
+.takvim-alt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  max-width: 34rem;
+}
+
+.takvim-olcek {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--soluk);
+}
+
+.takvim-olcek .takvim__gun {
+  width: 12px;
+}
+
+/* Sıfırlama bölümünün üst çizgisi içerik genişliğinde kalsın */
+.sifirla::before {
+  content: "";
+  justify-self: stretch;
+  height: 1px;
+  margin-bottom: 0.75rem;
+  background: var(--cizgi);
+}
+
+/* İstatistik sıfırlama: sayfanın en altında, önce onay sorulur */
+.sifirla {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  max-width: var(--genislik);
+  margin: 3rem auto 4rem;
+  padding: 1.5rem var(--bosluk) 0;
+}
+
+
+.sifirla__metin {
+  margin: 0;
+  color: var(--soluk);
+  max-width: 60ch;
+}
+
+.sifirla__onay {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--hata);
+  border-radius: 10px;
+  background: rgba(255, 143, 143, 0.07);
+}
+
+
+.sifirla__onay p {
+  margin: 0;
+}
+
+.sifirla__dugmeler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* İstatistik: biten görevler, bitiş gününe göre */
+.biten-gunler {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.biten-gun__baslik {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--cizgi);
+  font-size: 1.05rem;
+}
+
+.biten-gun__toplam {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--neon);
+}
+
+.biten-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.biten {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0 0.65rem 0.9rem;
+  border-left: 3px solid var(--ders-renk);
+  margin-top: 0.5rem;
+}
+
+.biten__bilgi {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.biten__ad {
+  overflow-wrap: anywhere;
+}
+
+.biten__ders {
+  font-size: 0.85rem;
+  color: var(--soluk);
+}
+
+.biten .gorev__sil {
+  flex-shrink: 0;
+}
+
+.biten__sure {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-weight: 500;
+  color: var(--metin);
+}
+
 /* ---------- 10. Medya sorguları ---------- */
 
 /* Tablet: 640px ve üstü */

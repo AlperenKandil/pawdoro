@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İstatistik | Pawdoro</title>
+  <meta name="description" content="Hangi gün, hangi derse ne kadar çalıştığını gör.">
+  <meta name="theme-color" content="#16101C">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- media="print": yavaş internette sayfa yazı tipini beklemesin; ortak.js "all" yapar -->
+  <link id="yazi-tipleri" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&family=Jersey+10&family=Pixelify+Sans:wght@700&display=swap" media="print">
+  <link rel="stylesheet" href="css/style.css?v=82">
+  <link rel="icon" href="img/logo-ikon.png" type="image/png">
+  <script src="js/ortak.js?v=82" defer></script>
+  <script src="js/ses.js?v=82" defer></script>
+  <script src="js/istatistik.js?v=82" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <noscript><p class="durum durum--hata">Pawdoro'nun çalışması için tarayıcında JavaScript açık olmalı.</p></noscript>
+
+  <header class="ust">
+    <div class="ust__ic">
+      <a class="logo" href="index.html">
+        <span class="logo__kedi" aria-hidden="true"></span>
+        <span class="logo__ad">Pawdoro</span>
+      </a>
+      <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span></span><span></span>
+      </button>
+      <nav id="ana-menu" class="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Oda</a></li>
+          <li><a href="gorevler.html">Görevler</a></li>
+          <li><a href="istatistik.html" aria-current="page">İstatistik</a></li>
+          <li><a href="ayarlar.html">Ayarlar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="sayfa-basi">
+      <h1 class="sayfa-basi__baslik">İstatistik</h1>
+      <p class="sayfa-basi__metin">Odada biten her çalışma ve Görevler'de tamamladığın her görev buraya yazılır. Molalar sayılmaz.</p>
+      <div class="alan alan--kisa">
+        <label for="aralik">Zaman aralığı</label>
+        <select id="aralik">
+          <option value="7">Son 7 gün</option>
+          <option value="30">Son 30 gün</option>
+        </select>
+      </div>
+    </section>
+
+    <div id="ist-durum" class="durum" hidden></div>
+
+    <section class="ozet" aria-label="Özet">
+      <dl class="ozet__liste">
+        <div class="ozet__oge"><dt>Toplam</dt><dd id="ozet-toplam">0 dk</dd></div>
+        <div class="ozet__oge"><dt>Pomodoro</dt><dd id="ozet-sayi">0</dd></div>
+        <div class="ozet__oge"><dt>Günlük ortalama</dt><dd id="ozet-ortalama">0 dk</dd></div>
+        <div class="ozet__oge"><dt>Üst üste gün</dt><dd id="ozet-seri">0</dd></div>
+        <div class="ozet__oge"><dt>Biten görev</dt><dd id="ozet-biten">0</dd></div>
+      </dl>
+      <p class="ozet__kiyas" id="ozet-kiyas" hidden></p>
+    </section>
+
+    <section class="grafik-bolum" aria-labelledby="gun-baslik">
+      <h2 id="gun-baslik" class="bolum-baslik">Günlere göre</h2>
+      <figure class="grafik">
+        <svg id="gun-grafigi" class="grafik__svg" role="img"></svg>
+        <figcaption class="grafik__not" id="grafik-notu"></figcaption>
+        <p class="grafik__gun" id="grafik-gun" aria-live="polite"></p>
+      </figure>
+    </section>
+
+    <div class="ist-ikili">
+      <section class="grafik-bolum" aria-labelledby="takvim-baslik">
+        <h2 id="takvim-baslik" class="bolum-baslik">Çalışma takvimi</h2>
+        <div class="takvim-kutu">
+          <div class="takvim-aylar" id="takvim-aylar" aria-hidden="true"></div>
+          <div class="takvim-gunler" aria-hidden="true"><span>Pzt</span><span>Çar</span><span>Cum</span></div>
+          <div class="takvim" id="takvim" role="img"></div>
+        </div>
+        <div class="takvim-alt">
+          <p class="grafik__not" id="takvim-ozet"></p>
+          <p class="takvim-olcek" aria-hidden="true">Az
+            <span class="takvim__gun" data-duzey="0"></span><span class="takvim__gun" data-duzey="1"></span><span class="takvim__gun" data-duzey="2"></span><span class="takvim__gun" data-duzey="3"></span><span class="takvim__gun" data-duzey="4"></span>
+            Hedef</p>
+        </div>
+      </section>
+
+      <section class="grafik-bolum" aria-labelledby="ders-baslik">
+        <h2 id="ders-baslik" class="bolum-baslik">Derslere göre</h2>
+        <ul class="dagilim" id="ders-dagilimi"></ul>
+        <p class="bos-mesaj" id="ist-bos" hidden>Bu aralıkta biten pomodoro yok. Odaya git, bir sayaç başlat.</p>
+      </section>
+    </div>
+
+    <section class="grafik-bolum" aria-labelledby="biten-baslik">
+      <h2 id="biten-baslik" class="bolum-baslik">Biten görevler</h2>
+      <div class="biten-gunler" id="biten-gunler"></div>
+      <p class="bos-mesaj" id="biten-bos" hidden>Bu aralıkta biten görev yok. Görevler'de bitirdiğin görevin kutusuna tik at.</p>
+    </section>
+
+    <section class="sifirla" aria-labelledby="sifirla-baslik">
+      <h2 id="sifirla-baslik" class="bolum-baslik">Geçmişi sıfırla</h2>
+      <p class="sifirla__metin">Bütün çalışma kayıtları ve görevlerin bitiş tarihleri silinir; grafikler sıfırdan başlar. Görevlerin, derslerin ve ayarların silinmez.</p>
+      <button type="button" class="dugme dugme--ikincil" id="sifirla-ac">İstatistiği sıfırla</button>
+      <div class="sifirla__onay" id="sifirla-onay" role="group" aria-labelledby="sifirla-soru" hidden>
+        <p id="sifirla-soru"><strong id="sifirla-sayi"></strong> Bu geri alınamaz.</p>
+        <div class="sifirla__dugmeler">
+          <button type="button" class="dugme dugme--tehlike" id="sifirla-evet">Evet, sıfırla</button>
+          <button type="button" class="dugme dugme--ikincil" id="sifirla-vazgec">Vazgeç</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="alt__ic">
+      <p>Pawdoro, CEN303 Web Mobil Programlama final projesi, <span id="yil">2026</span>.</p>
+      <p>Görevlerin ve çalışma geçmişin yalnızca bu tarayıcıda saklanır.</p>
+    </div>
+  </footer>
+</body>
+</html>
