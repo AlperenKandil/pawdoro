@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oda | Pawdoro</title>
+  <meta name="description" content="Yağmurlu bir gece odasında pomodoro sayacıyla ders çalış.">
+  <meta name="theme-color" content="#16101C">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- media="print": yavaş internette sayfa yazı tipini beklemesin; ortak.js "all" yapar -->
+  <link id="yazi-tipleri" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&family=Jersey+10&family=Pixelify+Sans:wght@700&display=swap" media="print">
+  <link rel="stylesheet" href="css/style.css?v=82">
+  <link rel="icon" href="img/logo-ikon.png" type="image/png">
+  <script src="js/ortak.js?v=82" defer></script>
+  <script src="js/ses.js?v=82" defer></script>
+  <script src="js/sahne.js?v=82" defer></script>
+  <script src="js/notlar.js?v=82" defer></script>
+  <script src="js/kedi.js?v=82" defer></script>
+  <script src="js/oda.js?v=82" defer></script>
+  <script src="js/radyo.js?v=82" defer></script>
+  <script src="js/kucukpencere.js?v=82" defer></script>
+  <script src="js/tasima.js?v=82" defer></script>
+</head>
+<body class="sayfa-oda">
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <noscript><p class="durum durum--hata">Pawdoro'nun çalışması için tarayıcında JavaScript açık olmalı.</p></noscript>
+
+  <header class="ust">
+    <div class="ust__ic">
+      <a class="logo" href="index.html">
+        <span class="logo__kedi" aria-hidden="true"></span>
+        <span class="logo__ad">Pawdoro</span>
+      </a>
+      <div class="radyo-ust" id="radyo-ust">
+        <button type="button" class="radyo-ikon" id="radyo-ikon" aria-expanded="false" aria-controls="radyo-panel" aria-label="Lofi radyo" title="Lofi radyo">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg>
+          <span class="radyo-ikon__cubuklar" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+          <div class="radyo radyo-panel" id="radyo-panel" role="group" aria-labelledby="radyo-baslik" hidden>
+            <div class="radyo__ust">
+              <div>
+                <h3 id="radyo-baslik" class="radyo__baslik">Lofi radyo</h3>
+                <p class="radyo__istasyon" id="radyo-istasyon" aria-live="polite">Kapalı. Açınca dünyadaki lofi radyolarından biri çalar.</p>
+              </div>
+              <div class="radyo__dugmeler">
+                <button type="button" class="dugme" id="radyo-cal" aria-pressed="false">Radyoyu aç</button>
+                <button type="button" class="dugme dugme--ikincil" id="radyo-sonraki">Sonraki istasyon</button>
+              </div>
+            </div>
+            <div class="durum" id="radyo-durum" hidden></div>
+            <div class="kanal">
+              <label for="radyo-ses">Ses düzeyi</label>
+              <input type="range" id="radyo-ses" min="0" max="100" value="50">
+            </div>
+          </div>
+      </div>
+      <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span></span><span></span>
+      </button>
+      <nav id="ana-menu" class="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html" aria-current="page">Oda</a></li>
+          <li><a href="gorevler.html">Görevler</a></li>
+          <li><a href="istatistik.html">İstatistik</a></li>
+          <li><a href="ayarlar.html">Ayarlar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="oda" aria-labelledby="oda-baslik">
+      <div class="oda__cerceve">
+        <canvas id="sahne" class="sahne" role="img" aria-label="Piksel bir oda: yağmurlu, neon ışıklı bir şehre bakan pencere, masada bilgisayarda çalışan bir kız ve yatağın üstünde bir kedi."></canvas>
+        <video id="bekleme-video" class="sahne-video" src="img/video/bekleme-dongu-1440.webm?v=6" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video id="basla-video" class="sahne-video" src="img/video/basla-gecis-1440.webm?v=6" muted playsinline preload="none" aria-hidden="true"></video>
+        <video id="sahne-video" class="sahne-video" src="img/video/gece-dongu-1440.webm?v=6" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video id="mola-video" class="sahne-video" src="img/video/mola-gecis-1080.webm?v=6" muted playsinline preload="none" aria-hidden="true"></video>
+        <video id="mola-dongu" class="sahne-video" src="img/video/mola-nefes-1440.webm?v=6" muted loop playsinline preload="none" aria-hidden="true"></video>
+
+        <div class="kedi-alani">
+          <div class="kedi-alani__resim">
+            <button type="button" class="kedi" id="kedi" data-yer="bos" aria-label="Kediyi sev" title="Kediyi sev"></button>
+          </div>
+        </div>
+
+        <div class="masa">
+          <h1 id="oda-baslik" class="gorunmez" aria-live="polite">Çalışma zamanı</h1>
+          <p class="mola-onerisi" id="mola-onerisi" hidden></p>
+          <div id="oda-durum" class="durum" hidden></div>
+
+          <div class="notlar" id="notlar" tabindex="-1" role="group" aria-labelledby="notlar-baslik" hidden>
+            <h2 class="notlar__baslik" id="notlar-baslik">Çalışırken aklına gelenler</h2>
+            <ul class="notlar__liste" id="not-listesi"></ul>
+          </div>
+
+          <div class="cekmece" id="ek-ayarlar" hidden>
+            <fieldset class="kurulum" id="kurulum">
+              <legend>Oturumu ayarla</legend>
+              <div class="hazirlar" role="group" aria-label="Hazır süreler">
+                <button type="button" class="hazir" data-calisma="25" data-mola="5" data-uzun="15">25 dk + 5 mola</button>
+                <button type="button" class="hazir" data-calisma="50" data-mola="10" data-uzun="20">50 dk + 10 mola</button>
+                <button type="button" class="hazir" data-calisma="90" data-mola="15" data-uzun="30">90 dk + 15 mola</button>
+              </div>
+              <div class="kurulum__alanlar">
+                <div class="alan">
+                  <label for="kur-calisma">Çalışma (dakika)</label>
+                  <input type="number" id="kur-calisma" min="10" max="90" step="1" required inputmode="numeric" aria-describedby="kur-calisma-hata">
+                  <p class="alan__hata" id="kur-calisma-hata"></p>
+                </div>
+                <div class="alan">
+                  <label for="kur-mola">Kısa mola (dakika)</label>
+                  <input type="number" id="kur-mola" min="1" max="15" step="1" required inputmode="numeric" aria-describedby="kur-mola-hata">
+                  <p class="alan__hata" id="kur-mola-hata"></p>
+                </div>
+                <div class="alan">
+                  <label for="kur-uzun">Uzun mola (dakika)</label>
+                  <input type="number" id="kur-uzun" min="5" max="45" step="1" required inputmode="numeric" aria-describedby="kur-uzun-hata">
+                  <p class="alan__hata" id="kur-uzun-hata"></p>
+                </div>
+                <div class="alan">
+                  <label for="kur-aralik">Uzun mola kaç pomodoroda bir</label>
+                  <input type="number" id="kur-aralik" min="2" max="8" step="1" required inputmode="numeric" aria-describedby="kur-aralik-hata">
+                  <p class="alan__hata" id="kur-aralik-hata"></p>
+                </div>
+              </div>
+              <label class="secim"><input type="checkbox" id="oto-mola"> Çalışma bitince mola kendiliğinden başlasın</label>
+              <label class="secim"><input type="checkbox" id="oto-calisma"> Mola bitince çalışma kendiliğinden başlasın</label>
+              <p class="kurulum__ozet" id="kurulum-ozet"></p>
+            </fieldset>
+
+            <div class="alan alan--gorev">
+              <label for="aktif-gorev">Şu an ne çalışıyorsun?</label>
+              <select id="aktif-gorev">
+                <option value="">Görev seçmeden çalış</option>
+              </select>
+              <a class="alan__baglanti" href="gorevler.html">Yeni görev ekle</a>
+            </div>
+
+            <p class="alan__ipucu">Boşluk tuşu sayacı başlatır ve duraklatır, Esc bu paneli kapatır.</p>
+            <p class="gunluk" id="gunluk">Bugün 0 / 8 pomodoro</p>
+          </div>
+
+          <div class="kontrol">
+            <button type="button" class="tutamak" id="panel-tutamak" aria-label="Paneli taşı: sürükle ya da ok tuşlarını kullan, Home ile köşeye döner" title="Sürükleyerek taşı, çift tıklayınca köşeye döner">
+              <span aria-hidden="true"></span>
+            </button>
+            <div class="ilerleme" aria-hidden="true"><span id="ilerleme-cubugu"></span></div>
+            <div class="kontrol__ust">
+              <div class="modlar" role="group" aria-label="Sayaç türü">
+                <button type="button" class="mod aktif" data-mod="calisma" aria-pressed="true">Çalışma</button>
+                <button type="button" class="mod" data-mod="kisaMola" aria-pressed="false">Kısa mola</button>
+                <button type="button" class="mod" data-mod="uzunMola" aria-pressed="false">Uzun mola</button>
+              </div>
+              <p class="evre" id="evre">Tur 1 / 4</p>
+            </div>
+            <button type="button" class="gorev-satiri" id="gorev-satiri">
+              <span class="gorunmez">Çalışılan görev: </span>
+              <span class="gorev-satiri__ad" id="gorev-satiri-ad">Görev seç</span>
+              <span class="gorev-satiri__sayi" id="gorev-satiri-sayi"></span>
+            </button>
+            <form class="not-formu" id="not-formu" novalidate hidden>
+              <label class="gorunmez" for="not-alani">Aklına gelen şey</label>
+              <input type="text" id="not-alani" maxlength="60" required autocomplete="off" placeholder="Aklına bir şey mi geldi?" aria-describedby="not-hata">
+              <button type="submit" class="not-formu__ekle">Not al</button>
+              <p class="alan__hata" id="not-hata"></p>
+            </form>
+            <div class="kontrol__alt">
+              <p class="sayac" id="sayac" role="timer" aria-label="Kalan süre">25:00</p>
+              <div class="sayac-dugmeleri">
+                <button type="button" class="dugme" id="baslat">Başlat</button>
+                <button type="button" class="dugme dugme--ikincil" id="sifirla">Sıfırla</button>
+                <button type="button" class="dugme dugme--ikincil" id="atla" hidden>Molayı atla</button>
+                <button type="button" class="dugme dugme--ikincil arti" id="mini-dugmesi" aria-pressed="false" aria-label="Sayacı küçük pencerede aç" title="Küçük pencere" hidden>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="12" width="7" height="6" rx="1" fill="currentColor" stroke="none"/></svg>
+                </button>
+                <button type="button" class="dugme dugme--ikincil arti" id="ek-ayar-dugmesi" aria-expanded="false" aria-controls="ek-ayarlar" aria-label="Oturum ayarları ve görev" title="Süreler ve görev">
+                  <svg class="arti__ayar" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>
+                  <span class="arti__kapat" aria-hidden="true">×</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sesler" aria-labelledby="ses-baslik">
+      <div class="sesler__ic">
+        <div class="sesler__ust">
+          <h2 id="ses-baslik" class="bolum-baslik">Odanın sesi</h2>
+          <button type="button" class="dugme dugme--ikincil" id="ses-dugmesi" aria-pressed="false">Sesleri aç</button>
+        </div>
+        <p class="sesler__metin">Yağmur, rüzgâr ve şömineyi istediğin gibi karıştır.</p>
+        <div class="karistirici">
+          <div class="kanal">
+            <label for="ses-yagmur">Yağmur</label>
+            <input type="range" id="ses-yagmur" min="0" max="100" value="60" data-ses="yagmur">
+          </div>
+          <div class="kanal">
+            <label for="ses-ruzgar">Rüzgâr</label>
+            <input type="range" id="ses-ruzgar" min="0" max="100" value="20" data-ses="ruzgar">
+          </div>
+          <div class="kanal">
+            <label for="ses-somine">Şömine</label>
+            <input type="range" id="ses-somine" min="0" max="100" value="30" data-ses="somine">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tur" aria-labelledby="tur-baslik">
+      <h2 id="tur-baslik" class="bolum-baslik">Bir tur nasıl geçer?</h2>
+      <div class="tur__liste">
+        <article class="tur__kart">
+          <img src="img/oda-bekleme.png" width="344" height="192" loading="lazy" alt="Gece odası: kız yatakta uzanmış telefonuna bakıyor, gri kedi sandalyede uyuyor, monitör kapalı.">
+          <h3>Hazırlan</h3>
+          <p>Görevini seç, süreleri ayarla. Sen başlatana kadar oda bekler.</p>
+        </article>
+        <article class="tur__kart">
+          <img src="img/oda-gece-kiz.png" width="344" height="192" loading="lazy" alt="Yağmurlu gece: kız masada bilgisayarda yazıyor, kedi yatağın üstünde oturuyor.">
+          <h3>Çalış</h3>
+          <p>Başlat'a basınca kız masaya geçer, geri sayım başlar. Biten her çalışma seçtiğin göreve yazılır.</p>
+        </article>
+        <article class="tur__kart">
+          <img src="img/oda-mola.png" width="344" height="192" loading="lazy" alt="Şafak vakti: kız başını masaya koymuş dinleniyor, kedi yatakta kıvrılmış uyuyor.">
+          <h3>Mola ver</h3>
+          <p>Süre dolunca zil çalar ve şafak söker. Birkaç turda bir uzun mola gelir.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="alt__ic">
+      <p>Pawdoro, CEN303 Web Mobil Programlama final projesi, <span id="yil">2026</span>.</p>
+      <p>Görevlerin ve çalışma geçmişin yalnızca bu tarayıcıda saklanır.</p>
+    </div>
+  </footer>
+</body>
+</html>
