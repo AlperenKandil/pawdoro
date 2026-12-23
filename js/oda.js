@@ -62,7 +62,9 @@ function moduGoster(ilk) {
   document.getElementById('evre').textContent = 'Tur ' + tur + ' / ' + ayarlar.uzunMolaAraligi;
   // Molada "Sıfırla"nın yerini "Molayı atla" alır; ikisi birden panele sığmıyor
   document.getElementById('atla').hidden = !molada;
-  document.getElementById('sifirla').hidden = molada;
+  // Çalışırken aynı yerde "Bitir" durur: yanlışlıkla sıfırlayıp dakikaları kaybetmek zorlaşır
+  document.getElementById('sifirla').hidden = molada || sayac.calisiyor;
+  document.getElementById('bitir').hidden = molada || !sayac.calisiyor;
 
   // Sayaç çalışırken kurulum gizlenir; duraklatınca ya da sıfırlayınca geri gelir
   document.getElementById('kurulum').hidden = sayac.calisiyor;
@@ -79,6 +81,7 @@ function moduGoster(ilk) {
   }
   if (!molada) oneri.textContent = '';
   notlariGoster(!molada && turBasladiMi(sayac));   // notlar.js
+  saatiCalistir(!molada && sayac.calisiyor);       // ses.js: tik tak yalnızca çalışırken
 
   ekraniGuncelle();
 }
@@ -117,6 +120,47 @@ function molayiAtla() {
   baslatDuraklat();
 }
 
+// Bundan kısa çalışma bir pomodoro sayılmaz (en kısa çalışma ayarıyla aynı)
+const EN_KISA_CALISMA = SINIRLAR.calisma.en;
+
+// Çalışmayı süresi dolmadan bitirir: geçen dakikalar geçmişe ve göreve yazılır, mola gelir
+function erkenBitir() {
+  if (!sayac.calisiyor || sayac.mod !== 'calisma') return;
+  const dakika = Math.floor((sayac.sureMs - kalanMs()) / 60000);
+  if (dakika < EN_KISA_CALISMA) {
+    bildirimGoster(EN_KISA_CALISMA + ' dakikadan kısa çalışma kaydedilmez. Sayaç sürüyor.');
+    return;
+  }
+  const onceki = Object.assign({}, sayac);
+  sayac.sureMs = dakika * 60000;   // geçmişe planlanan değil, çalışılan süre yazılsın
+  sayac.bitis = Date.now();
+  const bitis = sayac.bitis;
+  sayaciKaydet();
+  turuBitir(bitis, true);   // ortak.js
+  turSonrasiniGoster();
+  document.getElementById('baslat').focus();   // basılan düğme gizlendi, klavye odağı kaybolmasın
+  bildirimGoster(dakika + ' dakika kaydedildi. Mola zamanı.', () => erkenBitirmeyiGeriAl(onceki, bitis));
+}
+
+// Yazılan kaydı siler, görevin sayısını düşürür; sayaç hiç durmamış gibi sürer
+function erkenBitirmeyiGeriAl(onceki, bitis) {
+  const zaman = new Date(bitis).toISOString();
+  const oturumlar = oturumlariOku();
+  const kayit = oturumlar.find((o) => o.zaman === zaman && !o.elle);
+  if (kayit) {
+    depoyaYaz(DEPO.oturumlar, oturumlar.filter((o) => o !== kayit));
+    const gorevler = gorevleriOku();
+    const gorev = gorevler.find((g) => g.id === kayit.gorevId);
+    if (gorev && gorev.yapilan > 0) {
+      gorev.yapilan -= 1;
+      gorevleriYaz(gorevler);
+    }
+  }
+  sayac = onceki;
+  sayaciKaydet();
+  turSonrasiniGoster();
+}
+
 // Turu baştan kurar. Yarıda kalan bir tur varsa "Geri al" ile kaldığı yere dönülür.
 function moduDegistir(mod) {
   const yarida = turBasladiMi(sayac) ? Object.assign({}, sayac, { kalanMs: kalanMs() }) : null;
@@ -141,6 +185,10 @@ function tik() {
     return;
   }
   turuBitir(sayac.bitis);   // ortak.js; başka sekme bitirdiyse yalnızca onun kaydı okunur
+  turSonrasiniGoster();
+}
+
+function turSonrasiniGoster() {
   sayac = sayaciOku();
   gorevSeceneginiDoldur();
   gunlukYaz();
@@ -276,10 +324,12 @@ function karistiriciyiBagla() {
     });
     // Ses kapalıyken çubuğu oynatan duymak istiyordur: bırakınca sesler açılır
     kaydirici.addEventListener('change', () => {
+      if (kaydirici.dataset.ses === 'zil') return;   // zil karıştırıcıdan bağımsız çalar
       if (!Ses.acik && Number(kaydirici.value) > 0) dugme.click();
     });
   });
 
+  document.getElementById('zil-dene').addEventListener('click', zilCal);
   dugme.addEventListener('click', () => {
     const ac = !Ses.acik;
     sesleriAcKapa(ac);
@@ -337,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
   baslamamisTuruYenile();
 
   document.getElementById('baslat').addEventListener('click', () => baslatDuraklat());
+  document.getElementById('bitir').addEventListener('click', erkenBitir);
   document.getElementById('sifirla').addEventListener('click', () => moduDegistir(sayac.mod));
   document.getElementById('atla').addEventListener('click', molayiAtla);
   document.querySelectorAll('.mod').forEach((dugme) => {

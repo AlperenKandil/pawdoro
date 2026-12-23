@@ -198,7 +198,8 @@ const GEC_KALMA_SINIRI = 90 * 1000;
 
 // Süresi dolan turu bitirir: çalışmayı kaydeder, sıradaki tura geçer, haber verir.
 // Oda da öbür sayfalar da bunu çağırır. Başka sekme bitirdiyse hiçbir şey yapmaz.
-function turuBitir(bitis) {
+// sessiz: tur elle bitirildiyse zil çalmaz, haberi çağıran verir.
+function turuBitir(bitis, sessiz) {
   const s = sayaciOku();
   if (!s.calisiyor || s.bitis !== bitis) return;
   const ayar = ayarlariOku();
@@ -216,7 +217,7 @@ function turuBitir(bitis) {
     if (gecKaldi) {
       const saat = new Date(bitis).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
       bildirimGoster('Çalışman sen yokken bitti ve ' + saat + ' saatiyle kaydedildi.');
-    } else {
+    } else if (!sessiz) {
       haberVer('Mola zamanı', gorev ? '"' + gorev.ad + '" için bir pomodoro daha bitti. Mola zamanı.' : 'Çalışma bitti. Mola zamanı.');
     }
     return;

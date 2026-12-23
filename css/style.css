@@ -1395,6 +1395,27 @@ body[data-mod="mola"] .ilerleme span {
   cursor: var(--imlec-el);
 }
 
+/* Zil çubuğunun yanında deneme düğmesi */
+.kanal--zil {
+  grid-template-columns: 5rem minmax(0, 1fr) auto;
+}
+
+.kanal__dene {
+  min-height: 44px;
+  padding: 0.3rem 0.9rem;
+  background: transparent;
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+  color: var(--metin);
+  font: 500 0.95rem var(--yazi);
+  cursor: var(--imlec-el);
+  transition: border-color var(--gecis);
+}
+
+.kanal__dene:hover {
+  border-color: var(--neon);
+}
+
 /* Lofi radyo: üst çubuktaki nota ikonu ve altında açılan panel */
 .radyo-ust {
   position: relative;
@@ -2547,6 +2568,20 @@ body[data-mod="mola"] .ilerleme span {
   .kanal {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem;
+    align-content: end;
+  }
+
+  .kanal--zil {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+  }
+
+  .kanal--zil input[type="range"] {
+    grid-area: 2 / 1;
+  }
+
+  .kanal--zil .kanal__dene {
+    grid-area: 2 / 2;
   }
 
 }

@@ -10,17 +10,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- media="print": yavaş internette sayfa yazı tipini beklemesin; ortak.js "all" yapar -->
   <link id="yazi-tipleri" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&family=Jersey+10&family=Pixelify+Sans:wght@700&display=swap" media="print">
-  <link rel="stylesheet" href="css/style.css?v=85">
+  <link rel="stylesheet" href="css/style.css?v=86">
   <link rel="icon" href="img/logo-ikon.png" type="image/png">
-  <script src="js/ortak.js?v=85" defer></script>
-  <script src="js/ses.js?v=85" defer></script>
-  <script src="js/sahne.js?v=85" defer></script>
-  <script src="js/notlar.js?v=85" defer></script>
-  <script src="js/kedi.js?v=85" defer></script>
-  <script src="js/oda.js?v=85" defer></script>
-  <script src="js/radyo.js?v=85" defer></script>
-  <script src="js/kucukpencere.js?v=85" defer></script>
-  <script src="js/tasima.js?v=85" defer></script>
+  <script src="js/ortak.js?v=86" defer></script>
+  <script src="js/ses.js?v=86" defer></script>
+  <script src="js/sahne.js?v=86" defer></script>
+  <script src="js/notlar.js?v=86" defer></script>
+  <script src="js/kedi.js?v=86" defer></script>
+  <script src="js/oda.js?v=86" defer></script>
+  <script src="js/radyo.js?v=86" defer></script>
+  <script src="js/kucukpencere.js?v=86" defer></script>
+  <script src="js/tasima.js?v=86" defer></script>
 </head>
 <body class="sayfa-oda">
   <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -170,6 +170,7 @@
               <p class="sayac" id="sayac" role="timer" aria-label="Kalan süre">25:00</p>
               <div class="sayac-dugmeleri">
                 <button type="button" class="dugme" id="baslat">Başlat</button>
+                <button type="button" class="dugme dugme--ikincil" id="bitir" title="Çalıştığın dakikaları kaydet ve molaya geç" hidden>Bitir</button>
                 <button type="button" class="dugme dugme--ikincil" id="sifirla">Sıfırla</button>
                 <button type="button" class="dugme dugme--ikincil" id="atla" hidden>Molayı atla</button>
                 <button type="button" class="dugme dugme--ikincil arti" id="mini-dugmesi" aria-pressed="false" aria-label="Sayacı küçük pencerede aç" title="Küçük pencere" hidden>
@@ -192,7 +193,7 @@
           <h2 id="ses-baslik" class="bolum-baslik">Odanın sesi</h2>
           <button type="button" class="dugme dugme--ikincil" id="ses-dugmesi" aria-pressed="false">Sesleri aç</button>
         </div>
-        <p class="sesler__metin">Yağmur, rüzgâr ve şömineyi istediğin gibi karıştır.</p>
+        <p class="sesler__metin">Yağmur, rüzgâr ve şömineyi istediğin gibi karıştır. Saat yalnızca çalışma sürerken tik tak eder; zil süre bitince çalar.</p>
         <div class="karistirici">
           <div class="kanal">
             <label for="ses-yagmur">Yağmur</label>
@@ -205,6 +206,15 @@
           <div class="kanal">
             <label for="ses-somine">Şömine</label>
             <input type="range" id="ses-somine" min="0" max="100" value="30" data-ses="somine">
+          </div>
+          <div class="kanal">
+            <label for="ses-saat">Saat</label>
+            <input type="range" id="ses-saat" min="0" max="100" value="0" data-ses="saat">
+          </div>
+          <div class="kanal kanal--zil">
+            <label for="ses-zil">Zil</label>
+            <input type="range" id="ses-zil" min="0" max="100" value="50" data-ses="zil">
+            <button type="button" class="kanal__dene" id="zil-dene">Zili dene</button>
           </div>
         </div>
       </div>

@@ -6,12 +6,14 @@
  *   yağmur  = beyaz gürültü, yalnızca tiz ve orta sesler geçer (bant filtresi)
  *   rüzgâr  = kalın gürültü, yavaşça açılıp kısılır
  *   şömine  = çok kalın uğultu + arada rastgele çıtırtılar
+ *   saat    = saniyede bir çok kısa bir tıkırtı; biri tiz (tik), biri kalın (tak)
  */
 
 const Ses = {
   baglam: null,   // AudioContext; tarayıcı kuralı gereği ilk tıklamada oluşturulur
   kanallar: {},   // her sesin ses düzeyi düğümü (GainNode)
   acik: false,
+  saatIsliyor: false,   // çalışma sürüyor mu; tik tak yalnızca o zaman duyulur
   mirliyor: false   // kedi mırlarken ikinci kez başlamasın
 };
 
@@ -84,20 +86,40 @@ function sesleriKur() {
   dongudeCal(baglam, citirti, citirtiFiltre);
   citirtiFiltre.connect(somine);
 
+  // Saat: iki saniyelik döngüde bir tik, bir tak. Tıkırtı 0,03 saniyede söner
+  const tikTak = gurultuArabellegi(baglam, 2, (i) => {
+    const t = (i % baglam.sampleRate) / baglam.sampleRate;
+    if (t > 0.03) return 0;
+    const ton = i < baglam.sampleRate ? 2600 : 1900;
+    return (Math.sin(2 * Math.PI * ton * t) * 0.6 + (Math.random() * 2 - 1) * 0.4) * Math.exp(-t / 0.005);
+  });
+  const saat = baglam.createGain();
+  saat.gain.value = 0;
+  const saatKapisi = baglam.createGain();
+  saatKapisi.gain.value = Ses.saatIsliyor ? 1 : 0;
+  dongudeCal(baglam, tikTak, saatKapisi);
+  saatKapisi.connect(saat);
+
   // Ana ses düzeyi: açıp kapatırken yumuşak geçiş için
   const ana = baglam.createGain();
   ana.gain.value = 0;
   ana.connect(baglam.destination);
-  [yagmur, ruzgar, somine].forEach((kanal) => kanal.connect(ana));
+  [yagmur, ruzgar, somine, saat].forEach((kanal) => kanal.connect(ana));
 
-  Ses.kanallar = { yagmur, ruzgar, somine, ana };
+  Ses.kanallar = { yagmur, ruzgar, somine, saat, saatKapisi, ana };
 }
 
 // Kaydırıcı 0-100 arası; kulak sesi doğrusal duymadığı için karesini alırız
 function sesDuzeyiAyarla(ad, yuzde) {
   if (!Ses.kanallar[ad]) return;
-  const carpan = { yagmur: 0.5, ruzgar: 0.9, somine: 1.2 }[ad];
+  const carpan = { yagmur: 0.5, ruzgar: 0.9, somine: 1.2, saat: 0.7 }[ad];
   Ses.kanallar[ad].gain.setTargetAtTime((yuzde / 100) ** 2 * carpan, Ses.baglam.currentTime, 0.1);
+}
+
+// Tik takı başlatır ya da susturur; çalışma başlayınca, duraklayınca ve molada çağrılır
+function saatiCalistir(isliyor) {
+  Ses.saatIsliyor = isliyor;
+  if (Ses.kanallar.saatKapisi) Ses.kanallar.saatKapisi.gain.setTargetAtTime(isliyor ? 1 : 0, Ses.baglam.currentTime, 0.02);
 }
 
 function sesleriAcKapa(ac) {
@@ -130,8 +152,16 @@ function mirla() {
   kaynak.start();
 }
 
+// Odadaki "Zil" çubuğunun kayıtlı değeri (0-100). Zil öbür sayfalarda da çaldığı için depodan okunur
+function zilDuzeyi() {
+  const kayitli = Number((depodanOku(DEPO.sesler, null) || {}).zil ?? 50);
+  return Number.isFinite(kayitli) ? Math.min(100, Math.max(0, kayitli)) : 50;
+}
+
 // Sayaç bitince çalan zil: iki ince ton, yavaşça söner
 function zilCal() {
+  const guc = zilDuzeyi() / 100 * 0.5;
+  if (guc === 0) return;
   // Tarayıcı, sayfaya hiç dokunulmadıysa ses çalmaz; zil sonradan geç çalmasın
   if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
   if (!Ses.baglam) sesleriKur();
@@ -143,7 +173,7 @@ function zilCal() {
     osilator.type = 'sine';
     osilator.frequency.value = frekans;
     duzey.gain.setValueAtTime(0, simdi + sira * 0.18);
-    duzey.gain.linearRampToValueAtTime(0.25, simdi + sira * 0.18 + 0.02);
+    duzey.gain.linearRampToValueAtTime(guc, simdi + sira * 0.18 + 0.02);
     duzey.gain.exponentialRampToValueAtTime(0.001, simdi + sira * 0.18 + 1.8);
     osilator.connect(duzey).connect(Ses.baglam.destination);
     osilator.start(simdi + sira * 0.18);
