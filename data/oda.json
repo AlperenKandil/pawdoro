@@ -1,0 +1,20 @@
+{
+  "dersler": [
+    { "id": "web", "ad": "Web Mobil Programlama", "renk": "#F3B562" },
+    { "id": "veri", "ad": "Veri Yapıları", "renk": "#7FB7BE" },
+    { "id": "mat", "ad": "Matematik", "renk": "#D98B73" },
+    { "id": "ingilizce", "ad": "İngilizce", "renk": "#A9C47F" },
+    { "id": "proje", "ad": "Proje ve ödevler", "renk": "#B79FD6" },
+    { "id": "diger", "ad": "Diğer", "renk": "#A99E8F" }
+  ],
+  "molaOnerileri": [
+    "Kalk, pencereyi aç, bir dakika dışarı bak.",
+    "Bir bardak su iç.",
+    "Omuzlarını on kez geriye doğru çevir.",
+    "Gözlerini ekrandan ayır; 20 saniye uzaktaki bir noktaya bak.",
+    "Odanın içinde kısa bir tur at.",
+    "Telefonuna bakma; bu mola senin.",
+    "Ellerini ve bileklerini esnet.",
+    "Derin bir nefes al, dörde kadar say, yavaşça ver."
+  ]
+}
